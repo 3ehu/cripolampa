@@ -1,0 +1,189 @@
+{
+ "czesci": {
+  "head_frame_PETG_green": {
+   "z": 0.0,
+   "kind": "rama",
+   "wymiary_mm": [
+    153.3,
+    153.3,
+    40.0
+   ],
+   "objetosc_cm3": 129.4
+  },
+  "head_front_PETG_natural": {
+   "z": 2.0,
+   "kind": "front",
+   "wymiary_mm": [
+    142.5,
+    142.5,
+    1.6
+   ],
+   "objetosc_cm3": 31.6
+  },
+  "head_front_lines_PETG_black": {
+   "z": 2.0,
+   "kind": "linie",
+   "wymiary_mm": [
+    134.1,
+    134.1,
+    0.4
+   ],
+   "objetosc_cm3": 0.6
+  },
+  "head_dividers_PETG_white": {
+   "z": 3.6,
+   "kind": "przegrody",
+   "wymiary_mm": [
+    142.5,
+    142.5,
+    24.0
+   ],
+   "objetosc_cm3": 115.1
+  },
+  "head_LED_plate_PETG_white": {
+   "z": 27.6,
+   "kind": "plyta",
+   "wymiary_mm": [
+    142.5,
+    142.5,
+    2.4
+   ],
+   "objetosc_cm3": 39.5
+  },
+  "head_cover_PETG_green": {
+   "z": 37.0,
+   "kind": "pokrywa",
+   "wymiary_mm": [
+    151.0,
+    143.1,
+    9.8
+   ],
+   "objetosc_cm3": 66.2
+  },
+  "body_frame_PETG_green": {
+   "z": 0.0,
+   "kind": "rama",
+   "wymiary_mm": [
+    186.7,
+    210.0,
+    40.0
+   ],
+   "objetosc_cm3": 145.7
+  },
+  "body_front_PETG_natural": {
+   "z": 2.0,
+   "kind": "front",
+   "wymiary_mm": [
+    175.9,
+    204.2,
+    1.6
+   ],
+   "objetosc_cm3": 40.7
+  },
+  "body_front_lines_PETG_black": {
+   "z": 2.0,
+   "kind": "linie",
+   "wymiary_mm": [
+    167.5,
+    200.0,
+    0.4
+   ],
+   "objetosc_cm3": 0.8
+  },
+  "body_dividers_PETG_white": {
+   "z": 3.6,
+   "kind": "przegrody",
+   "wymiary_mm": [
+    175.9,
+    204.2,
+    24.0
+   ],
+   "objetosc_cm3": 140.1
+  },
+  "body_LED_plate_PETG_white": {
+   "z": 27.6,
+   "kind": "plyta",
+   "wymiary_mm": [
+    175.9,
+    204.2,
+    2.4
+   ],
+   "objetosc_cm3": 51.5
+  },
+  "body_cover_PETG_green": {
+   "z": 37.0,
+   "kind": "pokrywa",
+   "wymiary_mm": [
+    184.4,
+    204.8,
+    9.8
+   ],
+   "objetosc_cm3": 83.5
+  }
+ },
+ "kolki_xz": [
+  [
+   57.5,
+   12.0
+  ],
+  [
+   57.5,
+   30.0
+  ],
+  [
+   -57.5,
+   12.0
+  ],
+  [
+   -57.5,
+   30.0
+  ]
+ ],
+ "kolki_y": 200.0,
+ "slupki": {
+  "glowa": [
+   [
+    71.66666666666667,
+    318.3333333333333
+   ],
+   [
+    71.66666666666667,
+    235.00000000000003
+   ],
+   [
+    -71.66666666666667,
+    318.3333333333333
+   ],
+   [
+    -71.66666666666667,
+    235.00000000000003
+   ]
+  ],
+  "tulow": [
+   [
+    55.0,
+    175.00000000000003
+   ],
+   [
+    -55.0,
+    175.00000000000003
+   ],
+   [
+    55.0,
+    75.0
+   ],
+   [
+    -55.0,
+    75.0
+   ],
+   [
+    88.33333333333334,
+    25.0
+   ],
+   [
+    -88.33333333333334,
+    25.0
+   ]
+  ]
+ }
+}

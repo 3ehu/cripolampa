@@ -1,4 +1,4 @@
-# Firmware: WLED usermod `creeper_wybuch`
+# Firmware: WLED usermod `creeper_explosion`
 
 One usermod for both lamps (creeper and unicorn A80). It needs WLED with the
 **AudioReactive** usermod and an I2S microphone (INMP441).
@@ -19,7 +19,7 @@ Tested with WLED 16.0.1 on ESP32-S3 SuperMini (4 MB flash).
 ```bash
 git clone https://github.com/wled/WLED.git && cd WLED
 git checkout v16.0.1           # or the version you want to try
-cp -r ../cripolampa/firmware/usermods/creeper_wybuch usermods/
+cp -r ../cripolampa/firmware/usermods/creeper_explosion usermods/
 cp ../cripolampa/firmware/platformio_override.ini .
 npm ci && pio run -e creeper_s3
 # result: build_output/firmware/creeper_s3.bin  (flash it, or upload via OTA)

@@ -13,35 +13,32 @@
 
 | Creeper (whole figure, 148 LEDs) | Unicorn A80 (126 LEDs) |
 |---|---|
-| ![creeper](postac/model_creeper/montaz_rozstrzelony.png) | ![unicorn](jednorozec/render_A80_przod.png) |
+| ![creeper](creeper/model/assembly_exploded.png) | ![unicorn](unicorn/render_A80_front.png) |
 
 ## What's inside
 
 | Folder | Contents |
 |---|---|
-| `postac/` | **Creeper lamp**, whole figure, 187 x 363 x 40 mm, 2 segments (head + body). |
-| `postac/model_creeper/` | Current model: STL (print orientation) + STEP (for Fusion 360), assembly STEP, `ledmap.json`, assembly README. |
-| `postac/creeper_model.py` | Parametric CadQuery model of the current creeper. |
-| `postac/animacje/` | Animation generator (`animacje_creeper.py`), GIFs for WLED, previews (`podglad/`). |
-| `postac/wled_postac/` | Ready WLED package (presets, GIFs, 2D gaps) + scripts to build a LittleFS image or upload over Wi-Fi. |
-| `jednorozec/` | **Unicorn lamp A80**, 287 x 270 x 40 mm, 2 segments. |
-| `jednorozec/model_A80/` | STL + STEP, assembly STEP, `ledmap.json`, assembly README. |
-| `jednorozec/animacje_A80/` | WLED presets, segments, ledmaps, scripts to upload config/presets. |
-| `jednorozec/out_A80/` | Pixel grid, strip layout and day/night renders of the A80 silhouette (from `jednorozec.py`). |
-| `firmware/` | WLED usermod `creeper_wybuch` (explosion on loud sound, night mode, buzzer, effects). |
-| `elektronika_dodatki/`, `podglad_plyty/` | Microphone/touch sensor placement, LED plate previews. |
-| `zakupy/` | Bill of materials with approximate prices in PLN. |
+| `creeper/` | **Creeper lamp**, whole figure, 187 x 363 x 40 mm, 2 segments (head + body). |
+| `creeper/model/` | Current model: STL (print orientation) + STEP (for Fusion 360), assembly STEP, `ledmap.json`, assembly README. |
+| `creeper/creeper_model.py` | Parametric CadQuery model of the current creeper. |
+| `creeper/animations/` | Animation generator (`creeper_animations.py`), GIFs for WLED, previews (`preview/`). |
+| `creeper/wled_creeper/` | Ready WLED package (presets, GIFs, 2D gaps) + scripts to build a LittleFS image or upload over Wi-Fi. |
+| `unicorn/` | **Unicorn lamp A80**, 287 x 270 x 40 mm, 2 segments. |
+| `unicorn/model_A80/` | STL + STEP, assembly STEP, `ledmap.json`, assembly README. |
+| `unicorn/animations_A80/` | WLED presets, segments, ledmaps, scripts to upload config/presets. |
+| `unicorn/out_A80/` | Pixel grid, strip layout and day/night renders of the A80 silhouette (from `unicorn.py`). |
+| `firmware/` | WLED usermod `creeper_explosion` (explosion on loud sound, night mode, buzzer, effects). |
+| `electronics_extras/`, `led_plate_previews/` | Microphone/touch sensor placement, LED plate previews. |
+| `bom/` | Bill of materials with approximate prices in PLN. |
 
-## Polish file names
+## Names that stay in Polish
 
-The project started in Polish, so file and folder names stayed Polish (scripts depend on them).
-A short glossary: *postac* = figure (creeper), *jednorozec* = unicorn, *glowa* = head, *tulow* = body,
-*stopy* = feet, *gora / dol* = top / bottom, *rama* = frame, *przegrody* = dividers, *plyta LED* = LED plate,
-*pokrywa* = back cover, *linie* = grid lines, *zlozenie* = assembly, *animacje* = animations,
-*podglad* = preview, *kadry* = frames, *wybuch* = explosion, *zakupy* = shopping list, *wgraj* = upload,
-*przygotuj* = prepare.
-WLED preset, segment and effect names (e.g. *Magiczna iskra* = magic spark, *Wolny oddech* = slow breath)
-are also kept in Polish, because the upload scripts and saved presets refer to them by name.
+Files and folders use English names. A few names are stored on the lamps themselves, so they stay in Polish:
+WLED preset, segment and effect names (e.g. *Magiczna iskra* = magic spark, *Wybuch* = explosion,
+*Oddychanie* = breathing), the GIF file names in `creeper/animations/wled_gif/` and `creeper/wled_creeper/wled/`
+(presets point to them by name), and the `CreeperWybuch` usermod config key. Renaming them would break
+configs already saved on a lamp.
 
 ## Hardware (per lamp)
 
@@ -52,21 +49,21 @@ are also kept in Polish, because the upload scripts and saved presets refer to t
 - PETG: natural (diffuser front), black/coloured (frame, cover), white (dividers, LED plate)
 - M3 heat-set inserts + M3x8 countersunk screws
 
-Full list: `zakupy/lista_zakupow_lampy.xlsx` (spreadsheet in Polish, prices in PLN). Assembly steps:
-`postac/model_creeper/README.md` and `jednorozec/model_A80/README.md`.
+Full list: `bom/shopping_list.xlsx` (spreadsheet in Polish, prices in PLN). Assembly steps:
+`creeper/model/README.md` and `unicorn/model_A80/README.md`.
 
 ## Software
 
 ```bash
 pip install -r requirements.txt
-python postac/creeper_model.py            # regenerate creeper STL/STEP
-python jednorozec/jednorozec_A80_model.py # regenerate unicorn STL/STEP
-python postac/animacje/animacje_creeper.py
+python creeper/creeper_model.py         # regenerate creeper STL/STEP
+python unicorn/unicorn_A80_model.py     # regenerate unicorn STL/STEP
+python creeper/animations/creeper_animations.py
 ```
 
 Firmware build: see [`firmware/README.md`](firmware/README.md).
-Upload scripts take the lamp address as an argument, or read it from `lampy.env`
-(copy `lampy.env.example`). No Wi-Fi passwords, addresses or prebuilt binaries are stored in this repo.
+Upload scripts take the lamp address as an argument, or read it from `lamps.env`
+(copy `lamps.env.example`). No Wi-Fi passwords, addresses or prebuilt binaries are stored in this repo.
 
 ## License
 
