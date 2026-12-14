@@ -11,9 +11,9 @@
 3D-printable pixel-art wall lamps driven by WS2812B LEDs, an ESP32-S3 and
 [WLED](https://github.com/wled/WLED), with sound-reactive effects (INMP441 microphone).
 
-| Creeper (whole figure, 148 LEDs) | Unicorn A80 (126 LEDs) | Small creeper head "S" (64 LEDs) |
-|---|---|---|
-| ![creeper](postac/model_creeper/montaz_rozstrzelony.png) | ![unicorn](jednorozec/render_A80_przod.png) | ![S](render_przod.png) |
+| Creeper (whole figure, 148 LEDs) | Unicorn A80 (126 LEDs) |
+|---|---|
+| ![creeper](postac/model_creeper/montaz_rozstrzelony.png) | ![unicorn](jednorozec/render_A80_przod.png) |
 
 ## What's inside
 
@@ -29,7 +29,6 @@
 | `jednorozec/model_A80/` | STL + STEP, assembly STEP, `ledmap.json`, assembly README. |
 | `jednorozec/animacje_A80/` | WLED presets, segments, ledmaps, scripts to upload config/presets. |
 | `jednorozec/out_A`, `out_B`, `out_A80` | Design studies (pixel grids, day/night renders). |
-| `cripolampa.py`, `out_S/` | Small creeper head lamp "S" (143 mm) / "L" (285 mm), see `out_S/README.md`. |
 | `firmware/` | WLED usermod `creeper_wybuch` (explosion on loud sound, night mode, buzzer, effects). |
 | `elektronika_dodatki/`, `podglad_plyty/` | Microphone/touch sensor placement, LED plate previews. |
 | `zakupy/` | Bill of materials with approximate prices in PLN. |
