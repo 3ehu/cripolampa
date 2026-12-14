@@ -1,15 +1,15 @@
-"""Cripolampa - jednorozec: wizualizacja dwoch wersji (bez modelu 3D).
-Zalozenia jak lampa-creeper: piksel 16,7 mm (tasma WS2812B 60 LED/m), glebokosc 40 mm,
-front przezroczysty (PETG naturalny) z delikatna czarna siatka 0,8 mm, czarny kontur 10 mm.
+"""Cripolampa - unicorn: visualisation of two versions (no 3D model).
+Same assumptions as the creeper lamp: 16.7 mm pixel (WS2812B strip 60 LED/m), 40 mm depth,
+transparent front (natural PETG) with a fine 0.8 mm black grid, 10 mm black outline.
 
- A - "siatka":  cala sylwetka na jednej prostej siatce, tasma w pionowych kolumnach.
- B - "katy":    tulow na prostej siatce, a glowa, szyja, rog, nogi i ogon to osobne
-                prostokatne segmenty z wlasna siatka, odchodzace od tulowia pod katem.
-                Tasma ciety na odcinki (jedna kolumna segmentu = jeden odcinek),
-                odcinki laczone przewodami.
+ A - "grid":    the whole silhouette on one simple grid, strip in vertical columns.
+ B - "angles":  body on a simple grid, while head, neck, horn, legs and tail are separate
+                rectangular segments with their own grid, branching off the body at an angle.
+                The strip is cut into pieces (one segment column = one piece),
+                pieces joined with wires.
 
-Uruchomienie: python3 jednorozec.py   (wymaga Pillow i shapely)
-Wynik: PNG w out_A/ i out_B/ oraz dane.json.
+Run: python3 jednorozec.py   (needs Pillow and shapely)
+Output: PNGs in out_A/ and out_B/ and dane.json.
 """
 import os, json, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
@@ -19,7 +19,7 @@ from shapely import affinity
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = 1000 / 60; FRAME = 10.0; DEPTH = 40.0; LINE = 0.8
-GAP = 4.0     # min. odstep pikseli sasiednich segmentow (przegroda), wersja B
+GAP = 4.0     # min. gap between pixels of neighbouring segments (divider), version B
 
 COL = {
     'W': (255, 246, 250), 'S': (214, 196, 240), 's': (176, 156, 222),
@@ -37,9 +37,9 @@ ORDER = "WSsENhHFfROYGBV"
 
 
 class Seg:
-    """Prostokatny segment z wlasna siatka. art: wiersze od gory, '.' = brak piksela.
-    Uklad lokalny: x w prawo, y w dol (mm). Polozenie: punkt lokalny `pivot` trafia
-    w punkt globalny `at`, obrot o `ang` stopni (dodatni = zgodnie z zegarem na obrazku)."""
+    """Rectangular segment with its own grid. art: rows from the top, '.' = no pixel.
+    Local frame: x to the right, y down (mm). Placement: local point `pivot` goes
+    to global point `at`, rotated by `ang` degrees (positive = clockwise in the image)."""
     def __init__(self, name, art, ang=0.0, pivot=(0, 0), at=(0, 0)):
         self.name, self.art, self.ang = name, art, ang
         self.pivot, self.at = pivot, at
@@ -47,7 +47,7 @@ class Seg:
         assert all(len(r) == self.cols for r in art), name
         self.pix = {(r, c): ch for r, row in enumerate(art) for c, ch in enumerate(row) if ch != '.'}
 
-    def g(self, x, y):           # lokalny punkt (mm) -> globalny
+    def g(self, x, y):           # local point (mm) -> global
         a = math.radians(self.ang)
         dx, dy = x - self.pivot[0], y - self.pivot[1]
         return (self.at[0] + dx * math.cos(a) - dy * math.sin(a),
@@ -69,11 +69,11 @@ def frame_poly(segs):
     cells = unary_union([s.poly() for s in segs])
     fr = cells.buffer(FRAME, join_style=2, mitre_limit=2)
     if fr.geom_type == 'MultiPolygon':
-        fr = unary_union(fr).convex_hull  # nie powinno sie zdarzyc
-    return Polygon(fr.exterior)          # bez otworow
+        fr = unary_union(fr).convex_hull  # should not happen
+    return Polygon(fr.exterior)          # no holes
 
 
-# ---------------- WERSJA A: jedna prosta siatka ----------------
+# ---------------- VERSION A: one simple grid ----------------
 ART_A = [
     "..................h.",
     ".................hH.",
@@ -99,7 +99,7 @@ def version_A():
     return [Seg("A", ART_A)]
 
 
-# ---------------- WERSJA A80: ok. 20% mniejsza, siatka 16 x 15 ----------------
+# ---------------- VERSION A80: about 20% smaller, 16 x 15 grid ----------------
 ART_A80 = [
     ".............h..",
     "............hH..",
@@ -121,7 +121,7 @@ def version_A80():
     return [Seg("A80", ART_A80)]
 
 
-# ---------------- WERSJA B: segmenty pod katem ----------------
+# ---------------- VERSION B: angled segments ----------------
 def version_B():
     T = Seg("Tulow", [
         "WWWWWWWWW",
@@ -131,22 +131,22 @@ def version_B():
     ])
     tw, th = T.cols * P, T.rows * P
     segs = [T]
-    # szyja: 3 x 4, lewa kolumna = grzywa, pochylona do przodu
+    # neck: 3 x 4, left column = mane, leaning forward
     neck = Seg("Szyja", ["RWW", "OWW", "YWW", "GWW"], ang=28,
                pivot=(3 * P, 4 * P), at=(tw - 0.2 * P, -GAP))
     segs.append(neck)
-    # glowa: 5 x 3, pyskiem w prawo, lekko w dol
+    # head: 5 x 3, muzzle to the right, slightly down
     head = Seg("Glowa", ["VBWWW.", "BWWEWW", "WWWWWN"], ang=14,
                pivot=(0, 3 * P), at=neck.g(0, -GAP))
     segs.append(head)
-    # rog: 1 x 3, z czola do gory i do przodu
+    # horn: 1 x 3, from the forehead up and forward
     horn = Seg("Rog", ["h", "H", "H"], ang=32,
                pivot=(P, 3 * P), at=head.g(4.4 * P, -GAP))
     segs.append(horn)
-    # ucho: 1 x 1 za rogiem
+    # ear: 1 x 1 behind the horn
     ear = Seg("Ucho", ["W"], ang=14, pivot=(0, P), at=head.g(2.0 * P, -GAP))
     segs.append(ear)
-    # nogi 2 x 5 (blizsze biale, dalsze ciemniejsze), pivot w gornym narozu, ktory opada
+    # legs 2 x 5 (near ones white, far ones darker), pivot at the top corner, which drops
     def leg(name, x0, ang, near):
         art = ["WW", "WW", "WW", "WW", "FF"] if near else ["ss", "ss", "ss", "ss", "ff"]
         if ang >= 0:
@@ -156,16 +156,16 @@ def version_B():
              leg("Noga tylna blizsza", 2.3 * P, 6, True),
              leg("Noga przednia dalsza", 4.9 * P, -6, False),
              leg("Noga przednia blizsza", 7.0 * P, -28, True)]
-    # ogon: 2 x 6, teczowe pasy, zwisa do tylu
+    # tail: 2 x 6, rainbow stripes, hangs backward
     tail = Seg("Ogon", ["RR", "OO", "YY", "GG", "BB", "VV"], ang=38,
                pivot=(2 * P, 0), at=(-GAP, 0.15 * P))
     segs.append(tail)
     return segs
 
 
-# ---------------- tasma: odcinki i kolejnosc ----------------
+# ---------------- strip: pieces and order ----------------
 def strip_runs(seg):
-    """Odcinki tasmy w segmencie: ciagle odcinki w lokalnych kolumnach."""
+    """Strip pieces in a segment: continuous pieces in local columns."""
     runs = []
     for c in range(seg.cols):
         cur = []
@@ -178,8 +178,8 @@ def strip_runs(seg):
     return runs
 
 def chain(segs, order):
-    """Kolejnosc diod: segmenty w zadanej kolejnosci, w segmencie pionowa serpentyna,
-    poczatek wybrany najblizej konca poprzedniego segmentu."""
+    """LED order: segments in the given order, vertical serpentine within a segment,
+    start chosen closest to the end of the previous segment."""
     by = {s.name: s for s in segs}
     path, pieces, prev = [], [], None
     for name in order:
@@ -203,7 +203,7 @@ def chain(segs, order):
     return path, pieces
 
 
-# ---------------- rysowanie ----------------
+# ---------------- drawing ----------------
 S = 3.0
 def font(sz, bold=False):
     return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else ''), sz)
@@ -289,7 +289,7 @@ def stats(segs, pieces):
     return n, len(pieces)
 
 def side_panel(d, x, y, segs, pieces, extra):
-    d.text((x, y), "Kolory diod", font=font(24, True), fill=(30, 30, 30)); y += 44
+    d.text((x, y), "LED colours", font=font(24, True), fill=(30, 30, 30)); y += 44
     cnt = {}
     for s in segs:
         for ch in s.pix.values(): cnt[ch] = cnt.get(ch, 0) + 1
@@ -313,7 +313,7 @@ def sheet_grid(cv, title, sub, pieces, extra, labels=False):
     img = Image.new('RGB', (W, H), (250, 250, 248))
     d = ImageDraw.Draw(img)
     dx, dy = m, top
-    # pomocnicza (wydluzona) siatka kazdego segmentu
+    # helper (extended) grid of each segment
     for s in cv.segs:
         if len(cv.segs) > 1 or True:
             for c in range(s.cols + 1):
@@ -328,7 +328,7 @@ def sheet_grid(cv, title, sub, pieces, extra, labels=False):
             d.polygon(cv.pts(s.cell_poly(r, c), dx, dy), fill=COL[ch], outline=(30, 30, 30))
     if labels:
         for i, s in enumerate(cv.segs):
-            # etykieta segmentu: kat
+            # segment label: angle
             cx = sum(s.center(r, c)[0] for r, c in s.pix) / len(s.pix)
             cy = sum(s.center(r, c)[1] for r, c in s.pix) / len(s.pix)
             t = f"{s.cols}x{s.rows}" + (f"  {s.ang:+.0f}°" if s.ang else "")
@@ -341,7 +341,7 @@ def sheet_grid(cv, title, sub, pieces, extra, labels=False):
             d.text(cv.pt(s.g((c + .5) * P, 0), dx, dy - 40), str(c + 1), font=f, fill=(90, 90, 90), anchor='mm')
         for r in range(s.rows):
             d.text(cv.pt(s.g(0, (r + .5) * P), dx - 45, dy), str(r + 1), font=f, fill=(90, 90, 90), anchor='mm')
-    # wymiary
+    # dimensions
     x0, y0, x1, y1 = cv.bounds; wmm, hmm = dims(cv)
     dc = (200, 40, 60); fb = font(22, True)
     yy = cv.pt((0, y1), dx, dy)[1] + 40
@@ -371,7 +371,7 @@ def sheet_strip(cv, path, pieces, title, sub):
     for s in cv.segs:
         for (r, c), ch in s.pix.items():
             d.polygon(cv.pts(s.cell_poly(r, c), dx, dy), fill=mix(COL[ch], (255, 255, 255), 0.55), outline=(60, 60, 60))
-    # odcinki tasmy (ciagle) i przewody (przerywane)
+    # strip pieces (solid) and wires (dashed)
     wire = (200, 40, 60); strip = (20, 20, 20)
     prev_end = None
     for i, (name, n, pts) in enumerate(pieces):
@@ -395,12 +395,12 @@ def sheet_strip(cv, path, pieces, title, sub):
     d.rectangle([e[0] - 11, e[1] - 11, e[0] + 11, e[1] + 11], fill=(30, 30, 30))
     d.text((m, 40), title, font=font(36, True), fill=(30, 30, 30))
     d.text((m, 90), sub, font=font(20), fill=(90, 90, 90))
-    # tabela odcinkow
+    # table of pieces
     x, y = cv.W + m + 80, top + 10
     d.line([x, y + 12, x + 40, y + 12], fill=strip, width=7)
-    d.text((x + 55, y + 12), "odcinek tasmy (jedna kolumna)", font=font(18), fill=(40, 40, 40), anchor='lm'); y += 34
+    d.text((x + 55, y + 12), "strip piece (one column)", font=font(18), fill=(40, 40, 40), anchor='lm'); y += 34
     for j in range(0, 4, 2): d.line([x + j * 10, y + 12, x + j * 10 + 10, y + 12], fill=wire, width=4)
-    d.text((x + 55, y + 12), "przewod 3-zylowy (5V, DIN, GND)", font=font(18), fill=(40, 40, 40), anchor='lm'); y += 50
+    d.text((x + 55, y + 12), "3-wire cable (5V, DIN, GND)", font=font(18), fill=(40, 40, 40), anchor='lm'); y += 50
     summ = {}
     for name, n, _ in pieces:
         summ.setdefault(name, []).append(n)
@@ -412,9 +412,9 @@ def sheet_strip(cv, path, pieces, title, sub):
         y += 30; k += 1
     y += 20
     n = sum(p[1] for p in pieces)
-    d.text((x, y), f"Odcinkow tasmy: {len(pieces)}", font=font(19, True), fill=(40, 40, 40)); y += 30
-    d.text((x, y), f"Polaczen przewodem: {len(pieces) - 1}", font=font(19), fill=(40, 40, 40)); y += 30
-    d.text((x, y), f"Diod lacznie: {n}", font=font(19), fill=(40, 40, 40)); y += 30
+    d.text((x, y), f"Strip pieces: {len(pieces)}", font=font(19, True), fill=(40, 40, 40)); y += 30
+    d.text((x, y), f"Wire joints: {len(pieces) - 1}", font=font(19), fill=(40, 40, 40)); y += 30
+    d.text((x, y), f"LEDs in total: {n}", font=font(19), fill=(40, 40, 40)); y += 30
     return img
 
 def render(tag, segs, order, title_extra, labels):

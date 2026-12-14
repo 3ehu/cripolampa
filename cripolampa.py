@@ -1,12 +1,12 @@
 """
-Cripolampa - lampa w ksztalcie glowy creepera, model parametryczny (CadQuery).
+Cripolampa - creeper head lamp, parametric model (CadQuery).
 
-Uruchomienie:  python3 cripolampa.py [S|L]
-Wynik: katalog out_<wariant>/ z plikami STEP (do Fusion 360) i STL (do druku).
+Run:  python3 cripolampa.py [S|L]
+Output: out_<variant>/ folder with STEP files (for Fusion 360) and STL files (for printing).
 
-Uklad wspolrzednych zlozenia: X - szerokosc, Z - wysokosc, Y - glebokosc
-(front lampy w plaszczyznie Y=0, patrzy w strone -Y). Kazda czesc jest tez
-eksportowana osobno w orientacji do druku.
+Assembly coordinates: X - width, Z - height, Y - depth
+(lamp front in the Y=0 plane, facing -Y). Each part is also
+exported separately in print orientation.
 """
 import os
 import sys
@@ -15,43 +15,43 @@ import cadquery as cq
 
 VARIANT = (sys.argv[1] if len(sys.argv) > 1 else "S").upper()
 
-# ---------------- PARAMETRY ----------------
-N = 8                                   # piksele w rzedzie/kolumnie
+# ---------------- PARAMETERS ----------------
+N = 8                                   # pixels per row/column
 if VARIANT == "S":
-    P = 1000 / 60                       # rozstaw = pasek 60 LED/m -> 16.667 mm
-    GRID_DEPTH = 15.0                   # glebokosc przegrod (odleglosc LED-dyfuzor)
-    LINE = 1.6                          # szerokosc czarnej linii na froncie
+    P = 1000 / 60                       # pitch = 60 LED/m strip -> 16.667 mm
+    GRID_DEPTH = 15.0                   # divider depth (LED to diffuser distance)
+    LINE = 1.6                          # width of the black line on the front
 else:
-    P = 1000 / 30                       # pasek 30 LED/m -> 33.333 mm
+    P = 1000 / 30                       # 30 LED/m strip -> 33.333 mm
     GRID_DEPTH = 30.0
     LINE = 2.0
 
-FACE = N * P                            # widoczne pole twarzy
-FRONT_T = 1.6                           # grubosc frontu (dyfuzor)
-PART_T = 1.2                            # grubosc przegrod wewnetrznych
-SHELL_W = 3.0                           # grubosc scianek obudowy
-LIP = 2.0                               # kolnierz z przodu obudowy (grubosc)
-CLR = 0.1                               # luz na strone dla wkladow
-CAV = FACE + 4.0                        # wnetrze obudowy (kolnierz zachodzi 2 mm)
-INSERT = CAV - 2 * CLR                  # wymiar frontu, kratownicy, plyty LED
-OUTER = CAV + 2 * SHELL_W               # zewnetrzny wymiar glowy
-DEPTH = OUTER                           # szescian
+FACE = N * P                            # visible face area
+FRONT_T = 1.6                           # front thickness (diffuser)
+PART_T = 1.2                            # inner divider thickness
+SHELL_W = 3.0                           # housing wall thickness
+LIP = 2.0                               # flange at the front of the housing (thickness)
+CLR = 0.1                               # clearance per side for inserts
+CAV = FACE + 4.0                        # housing interior (flange overlaps 2 mm)
+INSERT = CAV - 2 * CLR                  # size of front, divider grid, LED plate
+OUTER = CAV + 2 * SHELL_W               # outer size of the head
+DEPTH = OUTER                           # cube
 LEDPLATE_T = 2.4
-STRIP_W = 10.6                          # kanal na pasek 10 mm
+STRIP_W = 10.6                          # channel for the 10 mm strip
 STRIP_D = 0.6
 BACK_T = 3.0
-POST = 9.0                              # slupki w rogach pod wkrety pokrywy
-INSERT_HOLE = 4.2                       # otwor pod wtopke M3
+POST = 9.0                              # corner bosses for the cover screws
+INSERT_HOLE = 4.2                       # hole for an M3 heat-set insert
 INSERT_DEPTH = 6.0
-STRIPS = "V"                            # "V" = paski pionowe (kolumny), "H" = poziome (rzedy)
+STRIPS = "V"                            # "V" = vertical strips (columns), "H" = horizontal (rows)
 
-Z_FRONT = LIP                           # front wklada sie za kolnierz
+Z_FRONT = LIP                           # the front goes in behind the flange
 Z_GRID = Z_FRONT + FRONT_T
 Z_LED = Z_GRID + GRID_DEPTH
 Z_POST = Z_LED + LEDPLATE_T
 Z_BACK = DEPTH - BACK_T
 
-# twarz creepera (wiersz 0 = gora), 1 = ciemny piksel (oczy/usta)
+# creeper face (row 0 = top), 1 = dark pixel (eyes/mouth)
 FACE_MAP = [
     "........",
     "........",
@@ -72,7 +72,7 @@ def centers():
             yield r, c, x, y
 
 
-# ---------------- CZESCI (lezace w XY, Z = grubosc, przod na Z=0) ----------------
+# ---------------- PARTS (lying in XY, Z = thickness, front at Z=0) ----------------
 def front_parts():
     plate = cq.Workplane("XY").rect(INSERT, INSERT).extrude(FRONT_T)
     px = P - LINE
@@ -93,13 +93,13 @@ def led_plate():
     p = cq.Workplane("XY").rect(INSERT, INSERT).extrude(LEDPLATE_T)
     lines = [(i - (N - 1) / 2) * P for i in range(N)]
     vert = STRIPS == "V"
-    # kanaly na paski po stronie frontu (Z=0)
+    # strip channels on the front side (Z=0)
     if vert:
         ch = cq.Workplane("XY").pushPoints([(x, 0) for x in lines]).rect(STRIP_W, FACE + 2)
     else:
         ch = cq.Workplane("XY").pushPoints([(0, y) for y in lines]).rect(FACE + 2, STRIP_W)
     p = p.cut(ch.extrude(STRIP_D))
-    # szczeliny na mostki przewodow na koncach paskow + otwor centralny na zasilanie
+    # slots for wire jumpers at the strip ends + central hole for power
     e = FACE / 2 - 3.0
     if vert:
         slots = cq.Workplane("XY").pushPoints([(x, s * e) for x in lines for s in (-1, 1)]).rect(6.0, 3.0)
@@ -118,13 +118,13 @@ def post_points():
 def shell():
     s = cq.Workplane("XY").rect(OUTER, OUTER).extrude(DEPTH)
     s = s.cut(cq.Workplane("XY").workplane(offset=LIP).rect(CAV, CAV).extrude(DEPTH))
-    s = s.cut(cq.Workplane("XY").rect(FACE, FACE).extrude(LIP))  # okno twarzy
-    # slupki w rogach z otworami pod wtopki M3
+    s = s.cut(cq.Workplane("XY").rect(FACE, FACE).extrude(LIP))  # face window
+    # corner bosses with holes for M3 inserts
     posts = (cq.Workplane("XY").workplane(offset=Z_POST)
              .pushPoints(post_points()).rect(POST, POST).extrude(Z_BACK - Z_POST))
     holes = (cq.Workplane("XY").workplane(offset=Z_BACK - INSERT_DEPTH)
              .pushPoints(post_points()).circle(INSERT_HOLE / 2).extrude(INSERT_DEPTH))
-    # skosy 45 st. pod slupkami, zeby drukowaly sie bez podpor (obudowa lezy kolnierzem w dol)
+    # 45 deg chamfers under the bosses so they print without supports (housing lies flange down)
     c0 = CAV / 2 - 0.3
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -138,21 +138,21 @@ def shell():
 
 
 def shell_shades(seed=7):
-    """Tekstura creepera: piksele w 2 dodatkowych odcieniach zieleni,
-    wpuszczone 0.8 mm w zewnetrzne sciany (do druku wielokolorowego)."""
+    """Creeper texture: pixels in 2 extra shades of green,
+    inset 0.8 mm into the outer walls (for multi-colour printing)."""
     rnd = random.Random(seed)
     d = 0.8
     sp = OUTER / N
     shade = {1: [], 2: []}
-    # sciany: (normalna, funkcja tworzaca kostke)
+    # walls: (normal, function that builds the block)
     for face in ("left", "right", "top", "bottom"):
-        for i in range(N):            # wzdluz glebokosci
-            for j in range(N):        # wzdluz krawedzi
+        for i in range(N):            # along the depth
+            for j in range(N):        # along the edge
                 v = rnd.random()
                 k = 1 if v < 0.30 else (2 if v < 0.45 else 0)
                 if not k:
                     continue
-                g = 0.05                  # odstep, zeby piksele nie stykaly sie krawedziami
+                g = 0.05                  # gap so the pixels don't touch at the edges
                 zc = (i + 0.5) * sp
                 lo = (j - N / 2) * sp + g
                 hi = lo + sp - 2 * g
@@ -160,7 +160,7 @@ def shell_shades(seed=7):
                     x = (-1 if face == "left" else 1) * (OUTER / 2 - d / 2)
                     b = cq.Workplane("XY").box(d, hi - lo, sp - 2 * g).translate((x, (lo + hi) / 2, zc))
                 else:
-                    # rogi naleza do scian bocznych - przycinamy, zeby bryly sie nie nakladaly
+                    # corners belong to the side walls - trim so the solids don't overlap
                     lim = OUTER / 2 - d - g
                     lo, hi = max(lo, -lim), min(hi, lim)
                     y = (1 if face == "top" else -1) * (OUTER / 2 - d / 2)
@@ -177,26 +177,26 @@ def shell_shades(seed=7):
 
 def back_cover():
     c = cq.Workplane("XY").rect(INSERT, INSERT).extrude(BACK_T)
-    # otwory pod wkrety M3 z poglebieniem (od zewnatrz, Z=BACK_T)
+    # holes for M3 screws with countersink (from outside, Z=BACK_T)
     c = c.cut(cq.Workplane("XY").pushPoints(post_points()).circle(1.7).extrude(BACK_T))
     c = c.cut(cq.Workplane("XY").workplane(offset=BACK_T - 1.8)
               .pushPoints(post_points()).circle(3.1).extrude(1.8))
-    # gniazdo DC 5.5/2.1 (panelowe, 8 mm) i przycisk 7 mm
+    # DC 5.5/2.1 socket (panel, 8 mm) and 7 mm button
     c = c.cut(cq.Workplane("XY").center(-INSERT / 4, -INSERT / 4).circle(4.0).extrude(BACK_T))
     c = c.cut(cq.Workplane("XY").center(INSERT / 4, -INSERT / 4).circle(3.5).extrude(BACK_T))
-    # kratka wentylacyjna
+    # ventilation grille
     slots = [(0, INSERT / 4 + i * 5.0 - 10) for i in range(5)]
     c = c.cut(cq.Workplane("XY").pushPoints(slots).slot2D(INSERT / 3, 2.4).extrude(BACK_T))
-    # dystanse pod plytke sterownika (M2.5, rozstaw 40 x 30) od strony wnetrza (Z=0)
+    # standoffs for the controller board (M2.5, 40 x 30 spacing) on the inside (Z=0)
     sp = [(x, y) for x in (-20, 20) for y in (-15, 15)]
     st = (cq.Workplane("XY").pushPoints(sp).circle(3.0).extrude(-6.0)
           .faces("<Z").workplane().pushPoints(sp).hole(2.2, 6.0))
     return c.union(st)
 
 
-# ---------------- ZLOZENIE I EKSPORT ----------------
+# ---------------- ASSEMBLY AND EXPORT ----------------
 def place(wp, z):
-    """Z czesci lezacej (Z=grubosc) do zlozenia: glebokosc -> +Y, gora -> +Z."""
+    """From a lying part (Z=thickness) to the assembly: depth -> +Y, top -> +Z."""
     return wp.translate((0, 0, z)).rotate((0, 0, 0), (1, 0, 0), -90).rotate((0, 0, 0), (0, 0, 1), 0)
 
 
@@ -230,8 +230,8 @@ def main():
         cq.exporters.export(wp, os.path.join(out, f"{name}.step"))
     asm.save(os.path.join(out, f"cripolampa_{VARIANT}_zlozenie.step"))
 
-    print(f"Wariant {VARIANT}: piksel {P:.2f} mm, twarz {FACE:.1f} mm, glowa {OUTER:.1f} mm")
-    print("Pliki w", out)
+    print(f"Variant {VARIANT}: pixel {P:.2f} mm, face {FACE:.1f} mm, head {OUTER:.1f} mm")
+    print("Files in", out)
 
 
 if __name__ == "__main__":

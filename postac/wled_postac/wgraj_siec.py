@@ -1,7 +1,7 @@
-"""Wgranie GIF-ow i presets.json na lampe przez Wi-Fi (bez ruszania cfg.json, Wi-Fi zostaje).
+"""Uploads GIFs and presets.json to the lamp over Wi-Fi (cfg.json untouched, Wi-Fi stays).
 
-Uruchomienie: python wgraj_siec.py <adres-lampy>   (np. creeper.local albo 192.168.1.50)
-Najpierw: python przygotuj.py littlefs_postac.bin  (buduje folder wled/)
+Run: python wgraj_siec.py <lamp-address>   (e.g. creeper.local or 192.168.1.50)
+First: python przygotuj.py littlefs_postac.bin  (builds the wled/ folder)
 """
 import sys, json, time, urllib.request, uuid
 from pathlib import Path
@@ -25,4 +25,4 @@ time.sleep(15)
 print(json.load(urllib.request.urlopen(f"http://{ip}/json/info", timeout=10))["leds"])
 r = urllib.request.Request(f"http://{ip}/json/state", json.dumps({"ps": 10}).encode(),
                            {"Content-Type": "application/json"})
-urllib.request.urlopen(r, timeout=10); print("playlista 10 wlaczona")
+urllib.request.urlopen(r, timeout=10); print("playlist 10 on")

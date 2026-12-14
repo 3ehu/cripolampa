@@ -1,4 +1,4 @@
-"""Rendery modelu jednorozca A80 (VTK, offscreen)."""
+"""Renders of the unicorn A80 model (VTK, offscreen)."""
 import os, sys
 import vtk
 import cadquery as cq
@@ -43,7 +43,7 @@ def scene(actors, cam_pos, focal, up, fname, bg=(0.91, 0.92, 0.94), size=(1600, 
     w.Render()
     f = vtk.vtkWindowToImageFilter(); f.SetInput(w); f.Update()
     wr = vtk.vtkPNGWriter(); wr.SetFileName(os.path.join(OUT, fname)); wr.SetInputConnection(f.GetOutputPort()); wr.Write()
-    print("zapisano", fname)
+    print("saved", fname)
 
 
 def placed(dz=None, dy_half=0.0):
@@ -55,12 +55,12 @@ def placed(dz=None, dy_half=0.0):
     return acts
 
 
-# lampa w ukladzie: front w z = 0 (patrzy w -z), y w gore. Kamera od frontu: pozycja z < 0.
+# lamp coordinates: front at z = 0 (facing -z), y up. Front camera: position z < 0.
 cx, cy = 0, 125
-# 1) przod, za dnia (wylaczona)
+# 1) front, daytime (off)
 scene(placed(), (-260, cy + 120, -620), (cx, cy, 20), (0, 1, 0), "render_A80_przod.png")
 
-# 2) noc: piksele w kolorach z rysunku
+# 2) night: pixels in the drawing colours
 acts = []
 for name, (kind, wp, z) in parts.items():
     if kind in ("front",):
@@ -76,11 +76,11 @@ for r_, c_ in M.CELLS:
     acts.append(actor(t, col, emissive=True))
 scene(acts, (0, cy, -900), (0, cy, 0), (0, 1, 0), "render_A80_noc.png", bg=(0.06, 0.06, 0.08), scale=150, lights=False)
 
-# 3) widok rozstrzelony od tylu (z boku), gora odsunieta od dolu
+# 3) exploded view from the back (side), top moved away from the bottom
 dz = {"rama": 0, "front": -70, "linie": -70, "przegrody": 60, "plyta": 140, "pokrywa": 230}
 scene(placed(dz, 60), (650, cy + 350, 700), (0, cy + 30, 80), (0, 1, 0), "render_A80_rozstrzelony.png")
 
-# 4) od tylu bez pokrywy: elektronika, plyta LED, kieszen TTP223
+# 4) from the back without the cover: electronics, LED plate, TTP223 pocket
 acts = []
 for name, (kind, wp, z) in parts.items():
     if kind == "pokrywa":
@@ -88,6 +88,6 @@ for name, (kind, wp, z) in parts.items():
     acts.append(actor(wp.translate((0, 0, z)), M.COLORS[kind]))
 for name, (kind, wp, z) in parts.items():
     if kind == "pokrywa":
-        # pokrywa obrocona strona wewnetrzna do kamery (zebra, kieszenie na elektronike)
+        # cover turned with its inner side to the camera (ribs, electronics pockets)
         acts.append(actor(wp.rotate((0, 0, 0), (0, 1, 0), 180).translate((-300, 0, 40)), M.COLORS[kind]))
 scene(acts, (-150, cy - 250, 800), (-150, cy, 20), (0, 1, 0), "render_A80_tyl.png", size=(2000, 1100))

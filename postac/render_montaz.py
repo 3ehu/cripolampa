@@ -1,4 +1,4 @@
-"""Wizualizacja skladania creepera: widok rozstrzelony z podpisami + GIF montazu."""
+"""Creeper assembly visualisation: labelled exploded view + assembly GIF."""
 import os, sys, math
 import vtk
 import cadquery as cq
@@ -27,14 +27,14 @@ def mk(pd, color, op=1.0):
     p.SetAmbient(0.3); p.SetDiffuse(0.75); p.SetSpecular(0.1)
     return a
 
-# --- grupy montazowe: (klucz, podpis, material, kolor) ---
+# --- assembly groups: (key, label, material, colour) ---
 GROUPS = [
-    ("rama", "1. Rama (głowa + tułów, 4 kołki ⌀3)", "PETG zielony", M.COLORS["rama"]),
-    ("front", "2. Front z siatką pikseli", "PETG naturalny + PETG czarny", M.COLORS["front"]),
-    ("przegrody", "3. Kratownica przegród 24 mm", "PETG biały", M.COLORS["przegrody"]),
-    ("plyta", "4. Płyta LED + taśma WS2812B", "PETG biały", M.COLORS["plyta"]),
-    ("elektronika", "5. ESP32-S3 + 74AHCT125N", "elektronika", (0.15, 0.45, 0.85)),
-    ("pokrywa", "6. Pokrywa tylna (10 × M3)", "PETG zielony", M.COLORS["pokrywa"]),
+    ("rama", "1. Frame (head + body, 4 pins ⌀3)", "green PETG", M.COLORS["rama"]),
+    ("front", "2. Front with pixel grid", "natural PETG + black PETG", M.COLORS["front"]),
+    ("przegrody", "3. Divider grid 24 mm", "white PETG", M.COLORS["przegrody"]),
+    ("plyta", "4. LED plate + WS2812B strip", "white PETG", M.COLORS["plyta"]),
+    ("elektronika", "5. ESP32-S3 + 74AHCT125N", "electronics", (0.15, 0.45, 0.85)),
+    ("pokrywa", "6. Back cover (10 × M3)", "green PETG", M.COLORS["pokrywa"]),
 ]
 actors = {g[0]: [] for g in GROUPS}   # (actor, base_z, half)
 for name, (kind, wp, z) in parts.items():
@@ -43,7 +43,7 @@ for name, (kind, wp, z) in parts.items():
     a = mk(poly(wp), col)
     actors[g].append((a, z, name.split("_")[0]))
 
-# tasma LED na plycie (paski z diodami), w ukladzie odbitym jak model
+# LED strip on the plate (strips with LEDs), in the mirrored frame like the model
 for seg in M.SEGS:
     for c, rs in seg.runs:
         x = -(M.gx(c) + M.P / 2)
@@ -53,7 +53,7 @@ for seg in M.SEGS:
         for r in rs:
             led = cq.Workplane("XY").box(5, 5, 1.6).translate((x, M.ry(r) + M.P / 2, M.Z_LED - 1.4))
             actors["plyta"].append((mk(poly(led), (0.95, 0.85, 0.55)), 0.0, seg.name))
-# elektronika na pokrywie dolnej
+# electronics on the bottom cover
 for (x, y, w, h), col, zt in ((M.PERF, (0.15, 0.55, 0.25), 1.6), (M.ESP, (0.15, 0.3, 0.75), 1.2)):
     b = cq.Workplane("XY").box(w - 1, h - 1, zt).translate((-x, y, M.Z_BACK + 2.0 - zt / 2 - 0.0 if w > 30 else M.Z_BACK + 1.2 - zt / 2))
     actors["elektronika"].append((mk(poly(b), col), 0.0, "tulow"))
@@ -73,7 +73,7 @@ cam.SetPosition(1010, 640, -830); cam.SetFocalPoint(-30, 205, 250); cam.SetViewU
 cam.SetViewAngle(27)
 
 EXPL = {"rama": 0, "front": 110, "przegrody": 220, "plyta": 360, "elektronika": 480, "pokrywa": 480}
-SPLIT = 45      # odsuniecie gornej polowki
+SPLIT = 45      # offset of the top half
 
 def place(dz, split):
     for g, lst in actors.items():
@@ -95,12 +95,12 @@ def to_screen(x, y, z):
     px, py = c.GetComputedDisplayValue(ren)
     return px, H - py
 
-# ---------- 1) widok rozstrzelony z podpisami ----------
+# ---------- 1) labelled exploded view ----------
 place(EXPL, SPLIT)
 img = grab().convert("RGB")
 d = ImageDraw.Draw(img)
-d.text((40, 30), "Creeper: kolejność montażu", font=fnt(34, True), fill=(30, 30, 30))
-d.text((40, 76), "Wszystko wkłada się od tyłu w ramę. Głowa odsunięta, żeby było widać podział.",
+d.text((40, 30), "Creeper: assembly order", font=fnt(34, True), fill=(30, 30, 30))
+d.text((40, 76), "Everything goes into the frame from the back. Head moved away to show the split.",
        font=fnt(20), fill=(90, 90, 90))
 zc = {"rama": 20, "front": M.Z_FRONT, "przegrody": M.Z_GRID + 12, "plyta": M.Z_LED,
       "elektronika": M.Z_BACK, "pokrywa": M.Z_BACK + 2}
@@ -117,23 +117,23 @@ for i, (key, label, mat, col) in enumerate(GROUPS):
     d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(60, 60, 60))
     d.ellipse([bx - 17, by - 17, bx + 17, by + 17], fill=(40, 40, 40))
     d.text((bx, by), str(i + 1), font=fnt(20, True), fill=(255, 255, 255), anchor="mm")
-    # legenda
+    # legend
     lx, ly = 40 + (i % 3) * 480, 125 + (i // 3) * 58
     d.rectangle([lx, ly + 2, lx + 24, ly + 26], fill=tuple(int(v * 255) for v in col), outline=(80, 80, 80))
     d.text((lx + 36, ly), label, font=fnt(18, True), fill=(30, 30, 30))
     d.text((lx + 36, ly + 24), mat, font=fnt(16), fill=(90, 90, 90))
 img.save(os.path.join(OUT, "montaz_rozstrzelony.png"))
-print("zapisano montaz_rozstrzelony.png")
+print("saved montaz_rozstrzelony.png")
 
 # ---------- 2) GIF ----------
-# kamera od tylu z gory: widac, jak kolejne warstwy wsuwaja sie w rame
+# camera from the back and above: you can see the layers slide into the frame
 cam.SetPosition(-520, 640, 700); cam.SetFocalPoint(0, 165, 40); cam.SetViewAngle(32)
-STEPS = [("rama", "Krok 1: sklejenie ramy (głowa na tułów, 4 kołki ⌀3 mm)"),
-         ("front", "Krok 2: front licem do kołnierza ramy"),
-         ("przegrody", "Krok 3: kratownica przegród dociska front"),
-         ("plyta", "Krok 4: płyta LED z naklejoną taśmą (148 diod)"),
-         ("elektronika", "Krok 5: ESP32-S3 i płytka z 74AHCT125N (w kieszeniach pokrywy)"),
-         ("pokrywa", "Krok 6: pokrywa tylna, 10 wkrętów M3 x 8")]
+STEPS = [("rama", "Step 1: glue the frame (head on body, 4 pins ⌀3 mm)"),
+         ("front", "Step 2: front, face against the frame flange"),
+         ("przegrody", "Step 3: divider grid presses the front"),
+         ("plyta", "Step 4: LED plate with the strip stuck on (148 LEDs)"),
+         ("elektronika", "Step 5: ESP32-S3 and the 74AHCT125N board (in the cover pockets)"),
+         ("pokrywa", "Step 6: back cover, 10 M3 x 8 screws")]
 ease = lambda t: 0.5 - 0.5 * math.cos(math.pi * t)
 frames = []
 dz = {k: 9999 for k in EXPL}; dz["rama"] = 0
@@ -145,7 +145,7 @@ def frame(caption, split, n=1):
     dd.text((20, 14), caption, font=fnt(22, True), fill=(30, 30, 30))
     for _ in range(n):
         frames.append(im)
-# krok 1: polowki ramy
+# step 1: frame halves
 for i in range(18):
     frame(STEPS[0][1], SPLIT * (1 - ease(i / 17)))
 frame(STEPS[0][1], 0, 6)
@@ -165,4 +165,4 @@ frame("Gotowe: 187 x 363 x 40 mm", 0, 14)
 # P mode GIF
 pal = [f.convert("P", palette=Image.ADAPTIVE, colors=128) for f in frames]
 pal[0].save(os.path.join(OUT, "montaz_animacja.gif"), save_all=True, append_images=pal[1:], duration=70, loop=0, optimize=True)
-print("zapisano montaz_animacja.gif", len(frames), "klatek")
+print("saved montaz_animacja.gif", len(frames), "frames")

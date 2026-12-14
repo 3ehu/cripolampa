@@ -35,8 +35,3 @@ WLED is licensed under **EUPL-1.2** (Christian Schwinne and WLED contributors).
 This usermod is compiled into WLED and is released under **EUPL-1.2** as well
 (`../LICENSES/EUPL-1.2.txt`). Prebuilt binaries are intentionally not included.
 
----
-
-**PL:** Usermod WLED dla obu lamp (wybuch przy głośnym dźwięku, tryb nocny, brzęczyk,
-efekty reagujące na dźwięk). Zbuduj WLED z tym usermodem według instrukcji powyżej.
-Hasła Wi-Fi ustawiasz w interfejsie WLED, nie w kodzie. Licencja: EUPL-1.2, tak jak WLED.

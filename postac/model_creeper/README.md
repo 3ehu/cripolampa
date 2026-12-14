@@ -1,69 +1,68 @@
-# Creeper (cała postać): model 3D do druku
+# Creeper (whole figure): 3D model for printing
 
-Lampa ścienna 187 × 363 × 40 mm, siatka 10 × 20 pikseli po 16,7 mm, 148 diod WS2812B (taśma 60 LED/m, PCB 10 mm, IP30) w 18 pionowych odcinkach. Sylwetka jest taka sama jak w `../out/`. Kolejność diod zmieniona 9.12.2026 (start w prawej stopie, opis niżej); `../out/ledmap.json` ma tę samą nową mapę, a animacje z `../animacje/` działają bez poprawek. Budowa i standard jak w jednorożcu A80: zielony PETG gra tu tę rolę, co Sakura Pink w jednorożcu (ramy i pokrywy) (`../../jednorozec/model_A80/`).
+Wall lamp 187 × 363 × 40 mm, 10 × 20 pixel grid at 16.7 mm, 148 WS2812B LEDs (60 LED/m strip, 10 mm PCB, IP30) in 18 vertical segments. The silhouette is the same as in `../out/`. LED order changed on 2026-12-09 (start in the right foot, see below); `../out/ledmap.json` has the same new map, and the animations in `../animacje/` work without changes. Construction and standards are the same as the unicorn A80 (`../../jednorozec/model_A80/`): green PETG plays the role that Sakura Pink plays in the unicorn (frames and back covers).
 
-Lampa nie mieści się w całości na stole 256 mm, więc każda część jest w dwóch segmentach: **glowa** (153 × 153 mm) i **tulow** ze stopami (187 × 210 mm). Podział idzie po czarnej ściance między głową a tułowiem, więc żaden piksel nie jest przecięty. Głowa stoi na bocznych ściankach tułowia.
+The lamp does not fit on a 256 mm bed in one piece, so every part is split into two segments: **glowa** (head, 153 × 153 mm) and **tulow** (body with feet, 187 × 210 mm). The split runs along the black wall between head and body, so no pixel is cut. The head sits on the side walls of the body.
 
-## Pliki
+## Files
 
-- `creeper_zlozenie.step`: całe złożenie z kolorami, do Fusion 360.
-- `glowa_*` i `tulow_*` (.step i .stl): części osobno. STL są ustawione do druku (front licem do stołu, rama kołnierzem do stołu, pokrywa stroną od ściany do stołu).
-- `../creeper_STL.zip`: wszystkie STL w jednym pliku.
-- `ledmap.json`: mapa diod dla WLED (macierz 10 × 20, -1 = brak piksela; patrząc na front: najpierw stopy i tułów od prawej dolnej diody, pionowa serpentyna w lewo, potem głowa od prawej dolnej). Schemat: `../animacje/kolejnosc_tasmy.png`. `ledmap_poprzedni.json`: dawna kolejność (start w lewej stopie).
-- `_czesci.json`: wymiary i objętości części, położenie kołków i słupków.
-- `../creeper_model.py`: model parametryczny CadQuery. `../render_montaz.py`: wizualizacja montażu.
+- `creeper_zlozenie.step`: full coloured assembly, for Fusion 360.
+- `glowa_*` and `tulow_*` (.step and .stl): individual parts. STLs are oriented for printing (front face down, frame flange down, back cover wall side down).
+- `ledmap.json`: LED map for WLED (10 × 20 matrix, -1 = no pixel). Looking at the front: first the feet and body starting from the bottom-right LED, vertical serpentine to the left, then the head from its bottom-right LED. Diagram: `../animacje/kolejnosc_tasmy.png`.
+- `_czesci.json`: part dimensions and volumes, positions of pins and bosses.
+- `../creeper_model.py`: parametric CadQuery model. `../render_montaz.py`: assembly visualisation.
 
-## Części (każda ×2: głowa i tułów)
+## Parts (each ×2: head and body)
 
-| Część | Materiał | Uwagi |
+| Part | Material | Notes |
 |---|---|---|
-| `rama_PETG_zielony` | PETG zielony | kontur 10 mm, kołnierz 2 mm; druk kołnierzem do stołu, bez podpór (słupki pod wkręty idą od kołnierza przez całą głębokość) |
-| `front_PETG_natural` + `front_linie_PETG_czarny` | PETG naturalny + PETG czarny | jeden obiekt dwukolorowy (te same współrzędne): front 1,6 mm, siatka pikseli 0,8 mm wtopiona 0,4 mm w lico; licem do stołu, 100% wypełnienia. Na linie można też dać PETG-CF jak w A80 |
-| `przegrody_PETG_biale` | PETG biały | kratownica 24 mm (odległość LED od dyfuzora), ścianki 1,2 mm |
-| `plyta_LED_PETG_biala` | PETG biały | kanały 10,6 × 0,6 mm pod taśmę, nacięcia 7 mm na przewody na końcach każdego odcinka: zaczynają się 2,5 mm pod taśmą od linii cięcia (pady lutownicze leżą nad nacięciem) i są otwarte do krawędzi płyty; rowek 1 × 1 mm w poprzek płyty na środkowej linii cięcia taśmy (do pozycjonowania odcinków); luz 0,4 mm na obwodzie |
-| `pokrywa_PETG_zielony` | PETG zielony | żebra dociskają płytę LED (z przerwami na przewody), wkręty wpuszczane |
+| `rama_PETG_zielony` (frame) | green PETG | 10 mm outline, 2 mm flange; print flange down, no supports (screw bosses run from the flange through the full depth) |
+| `front_PETG_natural` + `front_linie_PETG_czarny` (front + grid lines) | natural PETG + black PETG | one two-colour object (same coordinates): 1.6 mm front, 0.8 mm pixel grid inlaid 0.4 mm into the face; face down, 100% infill. PETG-CF can be used for the lines, as in the A80 |
+| `przegrody_PETG_biale` (dividers) | white PETG | 24 mm grid (LED to diffuser distance), 1.2 mm walls |
+| `plyta_LED_PETG_biala` (LED plate) | white PETG | 10.6 × 0.6 mm channels for the strip, 7 mm wire notches at both ends of every segment: they start 2.5 mm below the strip from the cut line (solder pads sit above the notch) and are open to the plate edge; 1 × 1 mm groove across the plate on the middle cut line of the strip (to position segments); 0.4 mm clearance around the edge |
+| `pokrywa_PETG_zielony` (back cover) | green PETG | ribs press the LED plate (with gaps for wires), countersunk screws |
 
-Orientacyjnie filamentu (z objętości STL): PETG zielony ok. 530 g, PETG czarny tylko kilka gramów (linie siatki), PETG naturalny ok. 95 g, PETG biały ok. 470 g. Ramy i pokrywy w dużej części drukują się jako pełne ścianki, więc rzeczywiste zużycie będzie trochę niższe.
+Approximate filament (from STL volumes): green PETG ~530 g, black PETG only a few grams (grid lines), natural PETG ~95 g, white PETG ~470 g. Frames and covers print largely as solid walls, so real usage will be somewhat lower.
 
-Wszystko jest na stół Bambu 256 mm, dysza 0,4, warstwa 0,2. Front: pierwsza warstwa powoli, bo od niej zależy wygląd lica.
+Everything fits a Bambu 256 mm bed, 0.4 nozzle, 0.2 layer. Front: slow first layer, because it defines how the face looks.
 
-**Białe PETG (przegrody i płyta LED)**: dysza 240 °C (pierwsza warstwa 245 °C), stół 75–80 °C (PEI teksturowany, a na gładkim klej jako separator, żeby PETG nie wyrwało powłoki), chłodzenie 30–40 % (na mostkach do 60 %), ścianki do ok. 150 mm/s. Przegrody: krawędzią do stołu, 3 obrysy (ścianka 1,2 mm = 3 × 0,4), bez wypełnienia i podpór. Płyta LED: kanałami do góry, 3 warstwy dołu i góry, 15 % wypełnienia. Filament wysuszyć (65 °C, 4–6 h), bo wilgotne PETG nitkuje między ściankami kratownicy; przy nitkach zejść z temperaturą o 5 °C.
+**White PETG (dividers and LED plate)**: nozzle 240 °C (first layer 245 °C), bed 75–80 °C (textured PEI; on smooth PEI use glue as a release agent so PETG doesn't tear the coating), cooling 30–40 % (up to 60 % on bridges), walls up to ~150 mm/s. Dividers: edge down, 3 perimeters (1.2 mm wall = 3 × 0.4), no infill or supports. LED plate: channels up, 3 bottom and top layers, 15 % infill. Dry the filament (65 °C, 4–6 h), because wet PETG strings between the grid walls; if it strings, lower the temperature by 5 °C.
 
-## Elektronika
+## Electronics
 
-- **ESP32-S3 SuperMini** i **płytka uniwersalna 40 × 30 mm z 74AHCT125N (DIP-14)** leżą w kieszeniach po wewnętrznej stronie pokrywy tułowia, ustalone narożnikami. Mocowanie: klej na gorąco albo taśma dwustronna.
-- Między płytą LED a pokrywą jest 7 mm, a kieszeń płytki ma 2 mm, czyli razem ok. 9 mm. **74AHCT125N trzeba wlutować bezpośrednio w płytkę (bez podstawki)**, piny przyciąć krótko, płytka elementami do pokrywy.
-- WLED najlepiej wgrać przed montażem. Potem aktualizacje przez Wi-Fi (OTA), bo USB-C nie jest wyprowadzone na zewnątrz.
-- **Zasilanie**: otwór 6,4 mm w spodzie między stopami, kabel z gniazdem DC 5,5/2,1 na przewodzie, odciążony opaską na dwóch słupkach w pokrywie. Zasilacz 5 V 6 A, limit prądu w WLED ok. 4,5 A.
-- **TTP223 (opcja)** zamiast przycisku ⌀7 mm z poprzedniej wersji (nakrętka przycisku nie mieści się w 7 mm za płytą LED): kieszeń 16 × 11,5 × 3,6 mm od środka w prawej ściance tułowia (wiersz 12, patrząc na front). Zostaje 1,4 mm PETG, przez które działa dotyk. Na zewnątrz jest wytłoczony pierścień, który pokazuje, gdzie dotknąć. Moduł wklej padem do ścianki, zanim włożysz kratownicę.
-- **INMP441 (opcja, mikrofon I2S do efektów audio WLED)**: kieszeń 14,5 × 14,5 × 3,6 mm od środka w lewej ściance tułowia (lustrzanie do TTP223, wiersz 12), otwór akustyczny ⌀1,5 mm w bok z pogłębieniem ⌀3 × 0,6 mm od zewnątrz. Zostaje 1,4 mm ścianki. Moduł wklej otworem w PCB do ścianki (MEMS do środka), z pierścieniem z pianki ok. 0,8 mm wokół otworu jako uszczelką, zanim włożysz kratownicę. Przewody lutowane bezpośrednio, bez goldpinów. Okablowanie do ESP32-S3: VDD → 3V3, GND → GND, L/R → GND, SCK → GPIO11, WS → GPIO10, SD → GPIO9 (ok. 9 cm, nad płytką z 74AHCT125). W WLED: AudioReactive, „Generic I2S”, piny 9/10/11.
-- **TTP223 → ESP**: VCC → 3V3, GND → GND, I/O → GPIO12; w WLED przycisk 0 na GPIO12, typ „Pushbutton inverted”. Moduł BTE-487 (14,7 × 11 mm) wkleja się gładką stroną do ścianki, zworki A/B bez zmian.
+- **ESP32-S3 SuperMini** and a **40 × 30 mm perfboard with 74AHCT125N (DIP-14)** sit in pockets on the inside of the body's back cover, located by their corners. Fix with hot glue or double-sided tape.
+- There are 7 mm between the LED plate and the cover, and the board pocket adds 2 mm, about 9 mm in total. **Solder the 74AHCT125N directly to the board (no socket)**, trim the pins short, components facing the cover.
+- Flash WLED before assembly. Later updates go over Wi-Fi (OTA), because USB-C is not accessible from outside.
+- **Power**: 6.4 mm hole in the bottom between the feet, cable with an inline 5.5/2.1 DC socket, strain-relieved with a cable tie on two posts in the cover. 5 V 6 A supply, WLED current limit about 4.5 A.
+- **TTP223 (optional)** instead of the ⌀7 mm push button of the earlier version (the button nut does not fit in the 7 mm behind the LED plate): 16 × 11.5 × 3.6 mm pocket from the inside in the right wall of the body (row 12, looking at the front). 1.4 mm of PETG remains, and touch works through it. An embossed ring on the outside shows where to touch. Glue the module pad-side to the wall before inserting the grid.
+- **INMP441 (optional, I2S microphone for WLED audio effects)**: 14.5 × 14.5 × 3.6 mm pocket from the inside in the left wall of the body (mirroring the TTP223, row 12), ⌀1.5 mm sound hole to the side with a ⌀3 × 0.6 mm counterbore from outside. 1.4 mm of wall remains. Glue the module with the PCB hole against the wall (MEMS facing inward), with a ~0.8 mm foam ring around the hole as a seal, before inserting the grid. Solder wires directly, no pin headers. Wiring to the ESP32-S3: VDD → 3V3, GND → GND, L/R → GND, SCK → GPIO11, WS → GPIO10, SD → GPIO9 (about 9 cm, over the 74AHCT125 board). In WLED: AudioReactive, "Generic I2S", pins 9/10/11.
+- **TTP223 → ESP**: VCC → 3V3, GND → GND, I/O → GPIO12; in WLED button 0 on GPIO12, type "Pushbutton inverted". The BTE-487 module (14.7 × 11 mm) is glued smooth side to the wall, A/B jumpers unchanged.
 
-## Montaż
+## Assembly
 
-Podgląd: `montaz_rozstrzelony.png` (warstwy w kolejności montażu, z materiałami) i `montaz_animacja.gif` (składanie krok po kroku).
+Preview: `montaz_rozstrzelony.png` (layers in assembly order, with materials). `../render_montaz.py` also renders a step-by-step animation.
 
-1. **Ramy**: postawić głowę na tułowiu na 4 kołkach ⌀3 × 12 mm (otwory 4 mm w spodzie głowy i 8 mm w górze bocznych ścianek tułowia, po 2 na stronę) i skleić (CA albo epoksyd). Przewody między segmentami idą przez przepust 12 × 6 mm na środku spodu głowy.
-2. (opcja) Wkleić TTP223 do kieszeni w prawej ściance tułowia i INMP441 do kieszeni w lewej ściance tułowia.
-3. **Fronty**: włożyć od tyłu oba fronty licem do kołnierza.
-4. **Kratownice**: włożyć obie, dociskają front.
-5. **Płyty LED**: nakleić taśmę w kanały (18 odcinków), polutować mostki między kolumnami przez nacięcia na końcach płyty i włożyć płyty za kratownice.
-6. Łańcuch danych: sterownik → 74AHCT125N → rezystor 330 Ω → pierwsza dioda (prawa stopa, dół, patrząc na front), dalej kolumnami w lewo przez tułów i stopy; z ostatniej kolumny lewej stopy (kończy się na dole) przez przepust do głowy (start: prawa dolna dioda głowy, dalej w lewo), wg `ledmap.json`. Od tyłu strony są odwrócone. Między segmentami złącze JST 3-pin. Kondensator 1000 µF przy pierwszej diodzie. Zasilanie 5 V doprowadzić do obu segmentów.
-7. **Pokrywy**: 10 wtopek M3 (otwór 4,2 × 6 mm) w słupkach ramy (4 w głowie, 6 w tułowiu), wkręty M3 × 8 wpuszczane (DIN 7991).
-8. **Na ścianie**: 4 dziurki od klucza (po 2 w każdej pokrywie) na wkręty z łbem do 8 mm.
+1. **Frames**: place the head on the body on 4 pins ⌀3 × 12 mm (4 mm holes in the bottom of the head and 8 mm in the top of the body's side walls, 2 per side) and glue (CA or epoxy). Wires between the segments go through the 12 × 6 mm pass-through in the middle of the head's bottom.
+2. (optional) Glue the TTP223 into the pocket in the right body wall and the INMP441 into the pocket in the left body wall.
+3. **Fronts**: insert both fronts from the back, face against the flange.
+4. **Grids**: insert both; they press the front.
+5. **LED plates**: stick the strip into the channels (18 segments), solder the jumpers between columns through the notches at the plate ends, and insert the plates behind the grids.
+6. Data chain: controller → 74AHCT125N → 330 Ω resistor → first LED (right foot, bottom, looking at the front), then column by column to the left through body and feet; from the last column of the left foot (ends at the bottom) through the pass-through to the head (start: bottom-right LED of the head, then to the left), as in `ledmap.json`. Seen from the back, left and right are swapped. JST 3-pin connector between the segments. 1000 µF capacitor at the first LED. Bring 5 V power to both segments.
+7. **Back covers**: 10 M3 heat-set inserts (4.2 × 6 mm holes) in the frame bosses (4 in the head, 6 in the body), M3 × 8 countersunk screws (DIN 7991).
+8. **On the wall**: 4 keyholes (2 in each cover) for screws with heads up to 8 mm.
 
-## Zmiana parametrów
+## Changing parameters
 
-Wszystko liczy się ze stałych na początku `creeper_model.py`: sylwetka (`HEAD_G`, `BODY_G`, `FOOT_G`), głębokość, grubość ścian, luzy, słupki (`BOSS_CELLS`), elektronika (`PERF`, `ESP`), kabel i TTP223. Uruchomienie: `python3 creeper_model.py`, potem `python3 render_montaz.py`.
+Everything is computed from the constants at the top of `creeper_model.py`: silhouette (`HEAD_G`, `BODY_G`, `FOOT_G`), depth, wall thickness, clearances, bosses (`BOSS_CELLS`), electronics (`PERF`, `ESP`), cable and TTP223. Run `python3 creeper_model.py`, then `python3 render_montaz.py`.
 
-## Zmiana 6.12.2026: słupki pod wtopki
+## Change 2026-12-06: insert bosses
 
-W poprzedniej wersji słupki pod wtopki wystawały do wnętrza ramy i blokowały wsuwanie frontu i przegród od tyłu (płyta LED miała za małe wycięcia). Teraz słupki stoją w pasie kołnierza (poza pikselami) i wchodzą w ściankę ramy na całej głębokości. Front, przegrody i płyta LED mają w tych miejscach wycięcia z luzem 0,2 mm, schowane za kołnierzem. Pokrywa ma przy każdym wkręcie języczek we wgłębieniu ścianki. Kolizje przy wsuwaniu każdej części sprawdzone w modelu: 0 mm³.
+In the previous version the insert bosses stuck into the frame and blocked sliding the front and dividers in from the back (the LED plate cut-outs were too small). Now the bosses stand in the flange band (outside the pixels) and merge into the frame wall over the full depth. Front, dividers and LED plate have cut-outs there with 0.2 mm clearance, hidden behind the flange. The cover has a tab at each screw that sits in a recess of the wall. Insertion collisions of every part checked in the model: 0 mm³.
 
-## Zmiana 8.12.2026: kieszeń na mikrofon INMP441
+## Change 2026-12-08: INMP441 microphone pocket
 
-Rama tułowia ma kieszeń na INMP441 z otworem akustycznym (opis w sekcji Elektronika), a żebra pokrywy omijają to miejsce. Pozostałe części bez zmian. Kolizje przy wsuwaniu sprawdzone w modelu: 0 mm³.
+The body frame has a pocket for the INMP441 with a sound hole (see Electronics), and the cover ribs avoid that spot. Other parts unchanged. Insertion collisions checked in the model: 0 mm³.
 
-## Zmiana 9.12.2026: kolejność taśmy od prawej stopy
+## Change 2026-12-09: strip order from the right foot
 
-Taśma zaczyna się w prawej stopie (patrząc na front) i idzie serpentyną w lewo; ostatni pasek lewej stopy przechodzi na prawy pasek głowy. Nowy `ledmap.json` (lustro poprzedniego), funkcja `ledmap()` w `creeper_model.py` liczy już tę kolejność. Geometria bez zmian: nacięcia na przewody są na obu końcach każdego odcinka.
+The strip starts in the right foot (looking at the front) and runs in a serpentine to the left; the last strip of the left foot continues into the right strip of the head. New `ledmap.json` (mirror of the previous one); the `ledmap()` function in `creeper_model.py` computes this order. Geometry unchanged: wire notches are at both ends of every segment.

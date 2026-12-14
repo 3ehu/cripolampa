@@ -1,7 +1,6 @@
 #pragma once
 /*
  * Example build-time secrets for WLED (Cripolampa).
- * Przykładowe sekrety dla kompilacji WLED.
  *
  * NOT NEEDED for normal use: WLED starts its own access point "WLED-AP"
  * and you enter your Wi-Fi in the web UI. Use this only if you want

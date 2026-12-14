@@ -1,26 +1,26 @@
 """
-Cripolampa - creeper "cala postac", model 3D gotowy do druku (standard jak jednorozec A80).
+Cripolampa - creeper "whole figure", print-ready 3D model (same standard as the unicorn A80).
 
-Sylwetka: siatka 10 x 20 pikseli po 16,7 mm (tasma WS2812B 60 LED/m), 148 diod:
-  glowa 8 x 8, tulow 6 x 12, stopy 3 x 3 wystajace na boki. Lampa 187 x 363 x 40 mm, na sciane.
+Silhouette: 10 x 20 pixel grid at 16.7 mm (WS2812B strip 60 LED/m), 148 LEDs:
+  head 8 x 8, body 6 x 12, feet 3 x 3 sticking out to the sides. Lamp 187 x 363 x 40 mm, wall mounted.
 
-Budowa (od frontu):
-  rama            PETG zielony       kontur 10 mm, kolnierz 2 mm
-  front           PETG naturalny 1,6 mm + czarna siatka pikseli 0,8 mm z PETG czarnego (dwukolor)
-  przegrody       PETG bialy, 24 mm (odleglosc LED - dyfuzor)
-  plyta LED       PETG bialy, kanaly 10,6 mm pod tasme 10 mm IP30
-  pokrywa tylna   PETG zielony, zebra dociskaja plyte LED, kieszenie na elektronike
-Elektronika w tulowiu: ESP32-S3 SuperMini + plytka z 74AHCT125N (DIP-14), opcjonalnie
-TTP223 w kieszeni w prawej scianie tulowia (dotyk przez 1,4 mm scianki) i mikrofon INMP441
-w kieszeni w lewej scianie tulowia (otwor akustyczny 1,5 mm w bok).
+Construction (from the front):
+  frame           green PETG         10 mm outline, 2 mm flange
+  front           natural PETG 1.6 mm + black 0.8 mm pixel grid in black PETG (two-colour)
+  dividers        white PETG, 24 mm (LED to diffuser distance)
+  LED plate       white PETG, 10.6 mm channels for 10 mm IP30 strip
+  back cover      green PETG, ribs press the LED plate, pockets for electronics
+Electronics in the body: ESP32-S3 SuperMini + board with 74AHCT125N (DIP-14), optional
+TTP223 in a pocket in the right body wall (touch through 1.4 mm of wall) and an INMP441 microphone
+in a pocket in the left body wall (1.5 mm sound hole to the side).
 
-Lampa nie miesci sie w calosci na stole 256 mm (363 mm wysokosci), wiec kazda czesc jest
-w dwoch segmentach: GLOWA (153 x 153 mm) i TULOW ze stopami (187 x 210 mm). Podzial idzie
-po czarnej scianie miedzy glowa a tulowiem, wiec zaden piksel nie jest przeciety.
-Glowa stoi na sciankach tulowia na 4 kolkach 3 mm (klej CA / epoksyd).
+The lamp does not fit on a 256 mm bed in one piece (363 mm tall), so every part comes
+in two segments: HEAD (153 x 153 mm) and BODY with feet (187 x 210 mm). The split runs
+along the black wall between head and body, so no pixel is cut.
+The head stands on the body walls on 4 pins of 3 mm (CA glue / epoxy).
 
-Uruchomienie: python3 creeper_model.py      (CadQuery 2.x, shapely)
-Wynik: model_creeper/  STEP (zlozenie + czesci), STL do druku (w orientacji do druku).
+Run: python3 creeper_model.py      (CadQuery 2.x, shapely)
+Output: model_creeper/  STEP (assembly + parts), STL for printing (in print orientation).
 """
 import os
 import json
@@ -28,9 +28,9 @@ import cadquery as cq
 from shapely.geometry import box, LineString, Polygon
 from shapely.ops import unary_union
 
-# ---------------- SYLWETKA ----------------
+# ---------------- SILHOUETTE ----------------
 P = 1000 / 60
-NG, ROWS = 10, 20        # kolumny 0..9, wiersze 0..19 (od gory)
+NG, ROWS = 10, 20        # columns 0..9, rows 0..19 (from the top)
 HEAD_ROWS = 8
 HEAD_G = (1, 8)
 BODY_G = (2, 7)
@@ -43,11 +43,11 @@ for _g0, _g1 in FOOT_G:
     LOWER |= {(r, g) for r in range(ROWS - FOOT_ROWS, ROWS) for g in range(_g0, _g1 + 1)}
 CELLS = HEAD | LOWER
 
-# ---------------- PARAMETRY (jak w A80) ----------------
+# ---------------- PARAMETERS (as in A80) ----------------
 DEPTH = 40.0
 LIP = 2.0
 MARGIN = 5.0
-WALL = 5.0               # kontur = MARGIN + WALL = 10 mm
+WALL = 5.0               # outline = MARGIN + WALL = 10 mm
 FRONT_T = 1.6
 LINE_W, LINE_D = 0.8, 0.4
 PART_T = 1.2
@@ -56,13 +56,13 @@ BACK_T = 3.0
 CAVITY_BACK = 7.0
 CLR = 0.1
 STRIP_W, STRIP_D = 10.6, 0.6
-FIT_CLR = 0.3            # dodatkowy luz frontu, przegrod i plyty LED na obwodzie (razem z CLR 0,4 mm na strone)
-MARK_W, MARK_D = 1.0, 1.0      # rowek-znacznik srodkowej linii ciecia (szer., gleb. od strony tasmy)
-HOLE_W, HOLE_IN, HOLE_OUT = 7.0, 2.5, 6.0   # naciecie na przewody: szer., pod tasma od linii ciecia, na zewnatrz
+FIT_CLR = 0.3            # extra clearance of front, dividers and LED plate around the edge (with CLR 0.4 mm per side)
+MARK_W, MARK_D = 1.0, 1.0      # marker groove for the middle cut line (width, depth from the strip side)
+HOLE_W, HOLE_IN, HOLE_OUT = 7.0, 2.5, 6.0   # wire notch: width, below the strip from the cut line, outward
 BOSS_W, BOSS_L = 7.0, 12.0
 INSERT_HOLE, INSERT_DEPTH = 4.2, 6.0
 DOWEL = 3.1
-DOWEL_HEAD, DOWEL_BODY = 4.0, 8.0     # glebokosc otworow kolkow 3 x 12 (glowa / tulow)
+DOWEL_HEAD, DOWEL_BODY = 4.0, 8.0     # depth of the 3 x 12 pin holes (head / body)
 
 Z_FRONT = LIP
 Z_GRID = Z_FRONT + FRONT_T
@@ -74,14 +74,14 @@ Z_BOSS = Z_LED + LEDPLATE_T + 0.2
 
 MIT = dict(join_style="mitre", mitre_limit=2.0)
 BIG = 1000
-JOINT_Y = (ROWS - HEAD_ROWS) * P       # gora tulowia = spod scianki glowy
+JOINT_Y = (ROWS - HEAD_ROWS) * P       # top of the body = bottom of the head wall
 
 
-def gx(g):               # lewa krawedz kolumny g (mm), widok od frontu
+def gx(g):               # left edge of column g (mm), front view
     return (g - NG / 2) * P
 
 
-def ry(r):               # dolna krawedz wiersza r; glowa uniesiona o kontur nad tulowiem
+def ry(r):               # bottom edge of row r; head raised by the outline above the body
     return (ROWS - 1 - r) * P + (MARGIN + WALL if r < HEAD_ROWS else 0.0)
 
 
@@ -100,7 +100,7 @@ def _wire(coords):
 
 
 def ext(geom, z0, z1):
-    """Wyciagniecie geometrii shapely (Polygon/MultiPolygon) od z0 do z1."""
+    """Extrude shapely geometry (Polygon/MultiPolygon) from z0 to z1."""
     geom = geom.buffer(0)
     polys = [geom] if isinstance(geom, Polygon) else list(getattr(geom, "geoms", []))
     solids = []
@@ -116,14 +116,14 @@ def ext(geom, z0, z1):
     return wp
 
 
-# ---------------- SEGMENTY ----------------
+# ---------------- SEGMENTS ----------------
 class Seg:
     def __init__(self, name, cells, clip_top):
         self.name, self.cells = name, cells
         c2d = unary_union([cell(r, g) for r, g in cells])
         outline = Polygon(c2d.buffer(MARGIN + WALL, **MIT).exterior)
         cavity = c2d.buffer(MARGIN, **MIT)
-        if clip_top:      # tulow: od gory zamyka go dolna scianka glowy
+        if clip_top:      # body: closed at the top by the bottom wall of the head
             clip = box(-BIG, -BIG, BIG, JOINT_Y)
             outline, cavity = outline.intersection(clip), cavity.intersection(clip)
         self.c2d, self.outline, self.cavity = c2d, outline, cavity
@@ -145,11 +145,11 @@ SEG_HEAD = Seg("glowa", HEAD, False)
 SEG_BODY = Seg("tulow", LOWER, True)
 SEGS = [SEG_HEAD, SEG_BODY]
 
-# Slupki pod wkrety pokrywy: (wiersz, kolumna, strona), przy bocznej krawedzi piksela.
-# Slupek stoi w pasie kolnierza (poza pikselem) i wchodzi w scianke ramy na calej glebokosci;
-# front, przegrody i plyta LED maja w tym miejscu wyciecia, wiec wsuwaja sie od tylu bez
-# zaczepiania. Wtopka na granicy wnetrze / scianka, pokrywa ma jezyczek we wglebieniu scianki.
-BOSS_IN, BOSS_OUT = 1.1, 9.0            # zasieg slupka od krawedzi piksela (mm)
+# Bosses for the cover screws: (row, column, side), at the side edge of a pixel.
+# The boss stands in the flange band (outside the pixel) and merges into the frame wall over the full depth;
+# front, dividers and LED plate have cut-outs there, so they slide in from the back without
+# catching. Insert on the interior / wall boundary, the cover has a tab in a recess of the wall.
+BOSS_IN, BOSS_OUT = 1.1, 9.0            # boss reach from the pixel edge (mm)
 NOTCH_CLR = 0.2
 BOSS_CELLS = {"glowa": [(1, 1, -1), (6, 1, -1), (1, 8, 1), (6, 8, 1)],
               "tulow": [(9, 2, -1), (9, 7, 1), (15, 2, -1), (15, 7, 1), (18, 0, -1), (18, 9, 1)]}
@@ -171,49 +171,49 @@ def boss_feet(seg):
     return out
 
 
-# Elektronika na pokrywie tulowia (kieszenie, klej na goraco / tasma 2-str.)
-PERF = (-24.0, 120.0, 41.0, 31.0)      # plytka uniwersalna 40 x 30 z 74AHCT125N (x, y, szer, wys)
-ESP = (25.0, 120.0, 23.5, 19.0)        # ESP32-S3 SuperMini 22,5 x 18
-CABLE_X = 0.0                          # kabel zasilania od dolu, miedzy stopami, otwor 6,4 mm
-# Czujnik dotyku TTP223 (opcja): kieszen w prawej scianie tulowia, na wysokosci wiersza 12
+# Electronics on the body cover (pockets, hot glue / double-sided tape)
+PERF = (-24.0, 120.0, 41.0, 31.0)      # 40 x 30 perfboard with 74AHCT125N (x, y, width, height)
+ESP = (25.0, 120.0, 23.5, 19.0)        # ESP32-S3 SuperMini 22.5 x 18
+CABLE_X = 0.0                          # power cable from below, between the feet, 6.4 mm hole
+# TTP223 touch sensor (optional): pocket in the right body wall, at the height of row 12
 TTP_Y = ry(12) + P / 2
-TTP_X = gx(BODY_G[1] + 1) + MARGIN     # wewnetrzna powierzchnia scianki
-TTP_POCKET = (16.0, 11.5, 3.6)         # dl. (y) x wys. (z) x glebokosc w scianke
+TTP_X = gx(BODY_G[1] + 1) + MARGIN     # inner wall surface
+TTP_POCKET = (16.0, 11.5, 3.6)         # length (y) x height (z) x depth into the wall
 TTP_Z = (25.0, 36.5)
-# Mikrofon I2S INMP441 (opcja, efekty audio WLED): kieszen od srodka w lewej sciance tulowia,
-# na wysokosci TTP223 (lustrzanie), otwor akustyczny w bok. Modul wklejony otworem w PCB do
-# scianki, z pierscieniem z pianki 0,8 mm jako uszczelka; MEMS i elementy chowaja sie w kieszeni.
+# INMP441 I2S microphone (optional, WLED audio effects): pocket from the inside in the left body wall,
+# at the TTP223 height (mirrored), sound hole to the side. Module glued with the PCB hole against the
+# wall, with a 0.8 mm foam ring as a seal; MEMS and components hide in the pocket.
 MIC_Y = TTP_Y
-MIC_X = -TTP_X                          # wewnetrzna powierzchnia lewej scianki
-MIC_POCKET = (14.5, 14.5, 3.6)         # dl. (y) x wys. (z) x glebokosc w scianke
+MIC_X = -TTP_X                          # inner surface of the left wall
+MIC_POCKET = (14.5, 14.5, 3.6)         # length (y) x height (z) x depth into the wall
 MIC_Z = (22.4, 36.9)
-MIC_HOLE, MIC_CBORE = 1.5, (3.0, 0.6)  # otwor akustyczny + poglebienie od zewnatrz (srednica, glebokosc)
-# Dziurki od klucza (po 2 w kazdej pokrywie, na jednej wysokosci)
+MIC_HOLE, MIC_CBORE = 1.5, (3.0, 0.6)  # sound hole + counterbore from outside (diameter, depth)
+# Keyholes (2 in each cover, at the same height)
 KEYS = {"glowa": [(gx(2) + P / 2, ry(2) + P / 2), (gx(7) + P / 2, ry(2) + P / 2)],
         "tulow": [(gx(3) + P / 2, ry(10) + P / 2), (gx(6) + P / 2, ry(10) + P / 2)]}
-# Kolki glowa/tulow: srodek bocznych scianek tulowia, na dwoch wysokosciach
+# Head/body pins: middle of the body side walls, at two heights
 DOWEL_X = gx(BODY_G[1] + 1) + MARGIN + WALL / 2
 DOWELS = [(sx * DOWEL_X, z) for sx in (-1, 1) for z in (12.0, 30.0)]
-WIRE_PASS = (-6.0, 6.0, Z_LED + LEDPLATE_T + 0.5, Z_BACK - 0.5)   # przepust przewodow glowa <-> tulow
+WIRE_PASS = (-6.0, 6.0, Z_LED + LEDPLATE_T + 0.5, Z_BACK - 0.5)   # wire pass-through head <-> body
 
 
 def boss_notch(seg):
-    """Wyciecia (2D) pod slupki w czesciach wkladanych od tylu: front, przegrody, plyta LED."""
+    """Cut-outs (2D) for the bosses in parts inserted from the back: front, dividers, LED plate."""
     return unary_union([f.buffer(NOTCH_CLR, **MIT) for f in boss_feet(seg)])
 
 
-# ---------------- CZESCI ----------------
+# ---------------- PARTS ----------------
 def frame(seg):
     lip = seg.outline.difference(seg.c2d)
     walls = seg.outline.difference(seg.cavity)
     f = ext(lip, 0, LIP).union(ext(walls, 0, DEPTH))
     for (x, y, s, edge), b in zip(bosses(seg), boss_feet(seg)):
         f = f.union(ext(b, LIP - 0.01, Z_BACK))
-        f = f.cut(ext(b, Z_BACK, DEPTH + 1))          # wglebienie na jezyczek pokrywy
+        f = f.cut(ext(b, Z_BACK, DEPTH + 1))          # recess for the cover tab
         f = f.cut(cq.Workplane("XY").workplane(offset=Z_BACK - INSERT_DEPTH).center(x, y)
                   .circle(INSERT_HOLE / 2).extrude(INSERT_DEPTH + 0.01))
     if seg.name == "glowa":
-        # spod glowy: przepust przewodow i otwory kolkow (w gore)
+        # bottom of the head: wire pass-through and pin holes (upward)
         x0, x1, z0, z1 = WIRE_PASS
         f = f.cut(rect(x0, x1, JOINT_Y - 1, JOINT_Y + WALL + 1, z0, z1))
         for x, z in DOWELS:
@@ -223,11 +223,11 @@ def frame(seg):
         for x, z in DOWELS:
             f = f.cut(cq.Workplane("XZ", origin=(0, JOINT_Y, 0)).center(x, z).circle(DOWEL / 2)
                       .extrude(DOWEL_BODY))
-        # kabel zasilania od dolu (miedzy stopami)
+        # power cable from below (between the feet)
         yb = ry(ROWS - 1) - MARGIN - WALL
         f = f.cut(cq.Workplane("XZ", origin=(0, yb - 1, 0)).center(CABLE_X, Z_WIRE)
                   .circle(3.2).extrude(-(WALL + 2)))
-        # TTP223: kieszen od srodka w prawej sciance tulowia + znacznik na zewnatrz
+        # TTP223: pocket from the inside in the right body wall + marker outside
         L, H, D = TTP_POCKET
         f = f.cut(rect(TTP_X - 1, TTP_X + D, TTP_Y - L / 2, TTP_Y + L / 2, TTP_Z[0], TTP_Z[1]))
         xo = TTP_X + WALL
@@ -235,7 +235,7 @@ def frame(seg):
         ring = (cq.Workplane("YZ", origin=(xo - 0.4, 0, 0)).center(TTP_Y, zc).circle(5.0).circle(3.5)
                 .extrude(1.0))
         f = f.cut(ring)
-        # INMP441: kieszen od srodka w lewej sciance tulowia + otwor akustyczny w bok
+        # INMP441: pocket from the inside in the left body wall + sound hole to the side
         L, H, D = MIC_POCKET
         f = f.cut(rect(MIC_X - D, MIC_X + 1, MIC_Y - L / 2, MIC_Y + L / 2, MIC_Z[0], MIC_Z[1]))
         zc = (MIC_Z[0] + MIC_Z[1]) / 2
@@ -248,12 +248,12 @@ def frame(seg):
 
 
 def fit_area(inner, notches):
-    """Obrys czesci wkladanych od tylu (front, przegrody, plyta LED) z luzem FIT_CLR."""
+    """Outline of the parts inserted from the back (front, dividers, LED plate) with FIT_CLR clearance."""
     return inner.buffer(-FIT_CLR, **MIT).difference(notches.buffer(FIT_CLR, **MIT))
 
 
 def front(seg):
-    """(czesc przezroczysta, czarne linie) - jeden obiekt dwukolorowy, licem do stolu."""
+    """(transparent part, black lines) - one two-colour object, face down."""
     hw = LINE_W / 2
     lines = []
     for r, g in seg.cells:
@@ -279,7 +279,7 @@ def led_plate(seg):
     for g, rs in seg.runs:
         x = gx(g) + P / 2
         y0, y1 = ry(max(rs)), ry(min(rs)) + P
-        # naciecia na przewody: od linii ciecia tasmy (pady) na zewnatrz, otwarte do krawedzi plyty
+        # wire notches: from the strip cut line (pads) outward, open to the plate edge
         shape = shape.difference(box(x - HOLE_W / 2, y0 - HOLE_OUT, x + HOLE_W / 2, y0 + HOLE_IN))
         shape = shape.difference(box(x - HOLE_W / 2, y1 - HOLE_IN, x + HOLE_W / 2, y1 + HOLE_OUT))
     p = ext(shape, 0, LEDPLATE_T)
@@ -287,7 +287,7 @@ def led_plate(seg):
         x = gx(g) + P / 2
         y0, y1 = ry(max(rs)), ry(min(rs)) + P
         p = p.cut(rect(x - STRIP_W / 2, x + STRIP_W / 2, y0 - MARGIN, y1 + MARGIN, -1, STRIP_D))
-    # znacznik pozycjonowania: rowek w poprzek calej plyty na srodkowej linii ciecia tasmy
+    # positioning marker: groove across the whole plate on the middle strip cut line
     rows = sorted({r for r, g in seg.cells})
     ym = ry((rows[0] + rows[-1] + 1) // 2 - 1)
     p = p.cut(rect(-BIG, BIG, ym - MARK_W / 2, ym + MARK_W / 2, -1, MARK_D))
@@ -295,16 +295,16 @@ def led_plate(seg):
 
 
 def ribs(seg):
-    """Przerywane zebra dociskowe (przerwy na przewody miedzy kolumnami)."""
+    """Interrupted pressing ribs (gaps for wires between columns)."""
     avoid = [box(x - 9, y - 9, x + 9, y + 9) for x, y, _, _ in bosses(seg)]
     avoid += [box(x - 7, y - 7, x + 7, y + 16) for x, y in KEYS[seg.name]]
     avoid += [box(gx(g) + P / 2 - 6, y - 6, gx(g) + P / 2 + 6, y + 6)
               for g, rs in seg.runs for y in (ry(max(rs)), ry(min(rs)) + P)]
     if seg.name == "glowa":
-        avoid += [box(-14, JOINT_Y - 1, 14, JOINT_Y + 22)]                 # przepust przewodow
+        avoid += [box(-14, JOINT_Y - 1, 14, JOINT_Y + 22)]                 # wire pass-through
     else:
         avoid += [box(PERF[0] - PERF[2] / 2 - 5, PERF[1] - PERF[3] / 2 - 5,
-                      ESP[0] + ESP[2] / 2 + 5, PERF[1] + PERF[3] / 2 + 5)]  # elektronika
+                      ESP[0] + ESP[2] / 2 + 5, PERF[1] + PERF[3] / 2 + 5)]  # electronics
         avoid += [box(CABLE_X - 12, -6, CABLE_X + 12, 22)]
         avoid += [box(TTP_X - 14, TTP_Y - 12, TTP_X + 6, TTP_Y + 12)]
         avoid += [box(MIC_X - 6, MIC_Y - 12, MIC_X + 14, MIC_Y + 12)]
@@ -326,7 +326,7 @@ def ribs(seg):
 
 
 def back_cover(seg):
-    """Lokalnie: z = 0 strona wewnetrzna, z = BACK_T strona od sciany."""
+    """Locally: z = 0 inner side, z = BACK_T wall side."""
     tabs = [f.buffer(-0.15, **MIT) for f in boss_feet(seg)]
     c = ext(unary_union([seg.inner] + tabs), 0, BACK_T)
     rib_h = CAVITY_BACK - 0.2
@@ -341,26 +341,26 @@ def back_cover(seg):
     if seg.name == "tulow":
         for (x, y, w, h), d in ((PERF, 2.0), (ESP, 1.2)):
             c = c.cut(rect(x - w / 2, x + w / 2, y - h / 2, y + h / 2, 0, d))
-            for sx in (-1, 1):                    # rogi-zaczepy ustalaja plytke
+            for sx in (-1, 1):                    # corner clips locate the board
                 for sy in (-1, 1):
                     cx, cy = x + sx * (w / 2 + 1), y + sy * (h / 2 + 1)
                     c = c.union(rect(cx - 1, cx + 1, cy - 1, cy + 1, -2.0, 0))
-        for sx in (-1, 1):                        # slupki pod opaske (odciazenie kabla)
+        for sx in (-1, 1):                        # posts for a cable tie (strain relief)
             c = c.union(rect(CABLE_X + sx * 6 - 1.5, CABLE_X + sx * 6 + 1.5, 10, 13, -5.0, 0))
     return c.clean()
 
 
-# ---------------- MAPA LED (9.12.2026: start w prawej stopie, patrzac na front) ----------------
-# Tasma: prawa stopa (dol) -> pionowa serpentyna kolumnami w lewo przez stopy i tulow -> ostatnia
-# kolumna lewej stopy -> przepust -> prawa kolumna glowy (dol) -> serpentyna w lewo przez glowe.
+# ---------------- LED MAP (2026-12-09: start in the right foot, looking at the front) ----------------
+# Strip: right foot (bottom) -> vertical serpentine column by column to the left through feet and body -> last
+# column of the left foot -> pass-through -> right column of the head (bottom) -> serpentine to the left through the head.
 def ledmap():
     phys = []
-    for seg in (SEG_BODY, SEG_HEAD):             # sterownik w tulowiu: najpierw tulow, potem glowa
+    for seg in (SEG_BODY, SEG_HEAD):             # controller in the body: body first, then head
         cols = {}
         for r, g in seg.cells:
             cols.setdefault(g, []).append(r)
-        for i, g in enumerate(sorted(cols, reverse=True)):   # od prawej kolumny (patrzac na front)
-            rs = sorted(cols[g], reverse=True)   # od dolu do gory
+        for i, g in enumerate(sorted(cols, reverse=True)):   # from the right column (looking at the front)
+            rs = sorted(cols[g], reverse=True)   # from bottom to top
             if i % 2:
                 rs.reverse()
             phys += [(r, g) for r in rs]
@@ -388,8 +388,8 @@ def build():
         parts[f"{s}_przegrody_PETG_biale"] = ("przegrody", grid(seg), Z_GRID)
         parts[f"{s}_plyta_LED_PETG_biala"] = ("plyta", led_plate(seg), Z_LED)
         parts[f"{s}_pokrywa_PETG_zielony"] = ("pokrywa", back_cover(seg), Z_BACK)
-    # Model liczony jest w ukladzie "jak na rysunku", a front w z = 0 patrzy w -z, wiec odbijamy go
-    # w osi x: patrzac na front lampy, TTP223 jest w prawej sciance (jak w A80).
+    # The model is computed in the "as in the drawing" frame, and the front at z = 0 faces -z, so we mirror it
+    # in x: looking at the lamp front, the TTP223 is in the right wall (as in A80).
     return {n: (k, wp.mirror("YZ"), z) for n, (k, wp, z) in parts.items()}
 
 
@@ -403,7 +403,7 @@ def main():
     for name, (kind, wp, z) in parts.items():
         cq.exporters.export(wp, os.path.join(out, f"{name}.step"))
         pr = wp
-        if kind == "pokrywa":                    # do druku: strona od sciany na stole
+        if kind == "pokrywa":                    # for printing: wall side on the bed
             pr = wp.rotate((0, 0, 0), (1, 0, 0), 180)
         bb = pr.val().BoundingBox()
         pr = pr.translate((0, 0, -bb.zmin))
@@ -424,8 +424,8 @@ def main():
                    "kolki_xz": [mir(d) for d in DOWELS], "kolki_y": JOINT_Y,
                    "slupki": {s.name: [mir(b) for b in bosses(s)] for s in SEGS}}, fh, indent=1)
     w = SEG_BODY.outline.bounds
-    print(f"Lampa {w[2]-w[0]:.0f} x {SEG_HEAD.outline.bounds[3]-w[1]:.0f} x {DEPTH:.0f} mm, LED {len(CELLS)}, "
-          f"odcinkow {len(SEG_HEAD.runs) + len(SEG_BODY.runs)}")
+    print(f"Lamp {w[2]-w[0]:.0f} x {SEG_HEAD.outline.bounds[3]-w[1]:.0f} x {DEPTH:.0f} mm, LED {len(CELLS)}, "
+          f"strip pieces {len(SEG_HEAD.runs) + len(SEG_BODY.runs)}")
 
 
 if __name__ == "__main__":

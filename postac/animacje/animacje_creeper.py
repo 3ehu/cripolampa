@@ -1,16 +1,16 @@
-"""Cripolampa - creeper (wersja "cala postac"): propozycje animacji LED.
+"""Cripolampa - creeper ("whole figure" version): LED animations.
 
-Uruchomienie:  python3 animacje_creeper.py
-Wyniki:
-  podglad/anim_*.gif   - podglad animacji na renderze lampy (noc)
-  podglad/anim_*.mp4   - to samo jako MP4 (jesli jest ffmpeg)
-  wled_gif/*.gif       - natywne GIF-y 10 x 20 px dla efektu "Image" w WLED (piksel = dioda, wg ledmap.json)
-  podglad/kadry_*.png  - wybrane kadry obok siebie
-  kolejnosc_tasmy.png  - schemat kolejnosci diod na tasmie (wg ledmap.json)
+Run:  python3 animacje_creeper.py
+Output:
+  podglad/anim_*.gif   - animation preview on the lamp render (night)
+  podglad/anim_*.mp4   - the same as MP4 (if ffmpeg is available)
+  wled_gif/*.gif       - native 10 x 20 px GIFs for the WLED "Image" effect (pixel = LED, per ledmap.json)
+  podglad/kadry_*.png  - selected frames side by side
+  kolejnosc_tasmy.png  - diagram of the LED order on the strip (per ledmap.json)
 
-Kolejnosc tasmy (9.12.2026, patrzac na front): start w prawej stopie na dole, pionowa serpentyna
-kolumnami w lewo przez stopy i tulow, z ostatniej kolumny lewej stopy przejscie na prawa kolumne
-glowy (od dolu) i dalej serpentyna w lewo przez glowe.
+Strip order (2026-12-09, looking at the front): start at the bottom of the right foot, vertical serpentine
+column by column to the left through the feet and body, from the last column of the left foot over to the right column
+of the head (from the bottom) and on as a serpentine to the left through the head.
 """
 import os, sys, math, random, colorsys, json, subprocess, shutil
 import numpy as np
@@ -24,27 +24,27 @@ LEDMAP = os.path.join(POSTAC, "model_creeper", "ledmap.json")
 OUT_PV = os.path.join(HERE, "podglad")
 OUT_W = os.path.join(HERE, "wled_gif")
 
-W, H = 10, 20                     # macierz WLED
+W, H = 10, 20                     # WLED matrix
 FPS = 20
 MS = 1000 // FPS
-OFF = np.array([26, 28, 30], float)      # wygaszona dioda za przezroczystym frontem (noc)
+OFF = np.array([26, 28, 30], float)      # LED that is off behind a transparent front (night)
 WHITE = np.array([255, 255, 255], float)
 
 lm = json.load(open(LEDMAP))
 CELLS = [(x, y) for y in range(H) for x in range(W) if lm["map"][y * W + x] >= 0]
 assert len(CELLS) == 148
-PHYS = sorted(CELLS, key=lambda c: lm["map"][c[1] * W + c[0]])   # indeks = numer diody na tasmie
+PHYS = sorted(CELLS, key=lambda c: lm["map"][c[1] * W + c[0]])   # index = LED number on the strip
 PIDX = {c: i for i, c in enumerate(PHYS)}
-N_LOW = sum(1 for c in CELLS if c[1] >= 8)                          # diody stop i tulowia (84)
+N_LOW = sum(1 for c in CELLS if c[1] >= 8)                          # feet and body LEDs (84)
 
-# --- twarz i pazury (wspolrzedne macierzy x=kolumna, y=wiersz) ---
+# --- face and claws (matrix coordinates x=column, y=row) ---
 EYES = {(2, 2), (3, 2), (2, 3), (3, 3), (6, 2), (7, 2), (6, 3), (7, 3)}
 MOUTH = {(4, 4), (5, 4), (3, 5), (4, 5), (5, 5), (6, 5), (3, 6), (4, 6), (5, 6), (6, 6), (3, 7), (6, 7)}
 FACE = EYES | MOUTH
 CLAWS = {(0, 19), (1, 19), (2, 19), (7, 19), (8, 19), (9, 19)}
 
 
-# ---------------- geometria renderu: homografie siatka -> obraz ----------------
+# ---------------- render geometry: homographies grid -> image ----------------
 def homography(src, dst):
     A = []
     for (x, y), (u, v) in zip(src, dst):
@@ -57,7 +57,7 @@ def apply(Hm, x, y):
     p = Hm @ np.array([x, y, 1.0])
     return p[0] / p[2], p[1] / p[2]
 
-# narozniki pola diod odczytane z render_postac.png (wspolrzedne w jednostkach komorek)
+# corners of the LED field read from render_postac.png (coordinates in cell units)
 H_HEAD = homography([(1, 0), (9, 0), (9, 8), (1, 8)],
                     [(432, 263), (813, 262), (809, 685), (437, 712)])
 H_LOW = homography([(2, 8), (8, 8), (0, 17), (10, 17), (0, 20), (10, 20)],
@@ -71,7 +71,7 @@ def cell_quad(x, y, inset=0.07):
 def cell_center(x, y):
     return apply(H_HEAD if y < 8 else H_LOW, x + 0.5, y + 0.5)
 
-CROP = (285, 200, 925, 1450)      # kadr podgladu
+CROP = (285, 200, 925, 1450)      # preview crop
 SCALE = 0.45
 
 day = np.array(Image.open(RENDER_DAY).convert("RGB")).astype(float)
@@ -81,7 +81,7 @@ for (x, y) in CELLS:
     cx, cy = int(round(cx)), int(round(cy))
     BASE[(x, y)] = np.median(day[cy - 6:cy + 7, cx - 6:cx + 7].reshape(-1, 3), axis=0)
 
-# tlo: nocny render z "wygaszonymi" komorkami
+# background: night render with "switched off" cells
 night = Image.open(RENDER_NIGHT).convert("RGB")
 _bg = night.copy(); _d = ImageDraw.Draw(_bg)
 for c in CELLS:
@@ -91,11 +91,11 @@ MASK = Image.new("L", night.size, 0); _dm = ImageDraw.Draw(MASK)
 for c in CELLS:
     _dm.polygon(cell_quad(*c, inset=0.07), fill=255)
 
-# ---------------- narzedzia kolorow ----------------
+# ---------------- colour tools ----------------
 def mix(a, b, t):
     t = max(0.0, min(1.0, t)); return a * (1 - t) + b * t
 
-def dim(c, k):                      # jasnosc w przestrzeni "dyfuzora": k=0 -> zgaszona
+def dim(c, k):                      # brightness in "diffuser" space: k=0 -> off
     return mix(OFF, c, k)
 
 def smooth(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
@@ -113,12 +113,12 @@ def fire(t):
     return OFF.copy()
 
 
-# ---------------- animacje: f(c, t_s) -> kolor wyswietlany ----------------
+# ---------------- animations: f(c, t_s) -> displayed colour ----------------
 def eyes_closed(c, k):
-    """Powieka: k=0 otwarte, k=1 zamkniete. Oczy (wiersze 2-3) zaslaniane od gory."""
+    """Eyelid: k=0 open, k=1 closed. Eyes (rows 2-3) covered from the top."""
     x, y = c
     if c in EYES:
-        row = y - 2                         # 0 gorny, 1 dolny
+        row = y - 2                         # 0 top, 1 bottom
         if k > (row + 0.5) / 2:
             return True
     return False
@@ -126,7 +126,7 @@ def eyes_closed(c, k):
 LID = BASE[(2, 1)] * 0.5 + BASE[(3, 1)] * 0.5
 
 def a_mruganie(c, t):
-    # 4 s: mrugniecie w 1.0 s, podwojne w 3.0 s
+    # 4 s: blink at 1.0 s, double blink at 3.0 s
     k = 0.0
     for t0 in (1.0, 3.0, 3.35):
         d = abs(t - t0)
@@ -136,7 +136,7 @@ def a_mruganie(c, t):
     return BASE[c]
 
 def a_oddychanie(c, t):
-    # 5 s: jasnosc 25% -> 100%, twarz i pazury zostaja ciemne, lekka fala od stop do glowy
+    # 5 s: brightness 25% -> 100%, face and claws stay dark, a slight wave from feet to head
     ph = 2 * math.pi * (t / 5.0) - c[1] * 0.08
     k = 0.25 + 0.75 * (0.5 - 0.5 * math.cos(ph)) ** 1.4
     if c in FACE:
@@ -145,59 +145,59 @@ def a_oddychanie(c, t):
 
 SHADES = [BASE[c] for c in CELLS if c not in FACE and c not in CLAWS]
 def a_tekstura(c, t):
-    # 6 s petla: kazdy piksel co jakis czas plynnie zmienia odcien zieleni (jak tekstura moba)
+    # 6 s loop: every pixel now and then smoothly changes its shade of green (like a mob texture)
     if c in FACE or c in CLAWS:
         return BASE[c]
     period = 6.0
-    n = 3                                      # 3 zmiany na petle
+    n = 3                                      # 3 changes per loop
     off = rnd(c, 1) * period
     u = ((t + off) % period) / period * n
     i = int(u); f = u - i
     seq = [SHADES[int(rnd(c, 10 + j % n) * len(SHADES))] for j in range(n + 1)]
-    seq[0] = seq[n] = BASE[c]                  # petla domyka sie na kolorze bazowym
+    seq[0] = seq[n] = BASE[c]                  # the loop closes on the base colour
     return mix(seq[i], seq[i + 1], smooth((f - 0.6) / 0.4))
 
 def hiss_level(t, t0, t1):
-    """Biale miganie jak przy syczeniu: coraz szybsze i jasniejsze."""
+    """White flashing like a hiss: faster and brighter."""
     if t < t0 or t > t1: return 0.0
     u = (t - t0) / (t1 - t0)
-    phase = 2 * math.pi * (1.2 * u + 3.0 * u * u) * 2.2     # przyspiesza
+    phase = 2 * math.pi * (1.2 * u + 3.0 * u * u) * 2.2     # speeds up
     return (0.5 - 0.5 * math.cos(phase)) * (0.45 + 0.55 * u)
 
 def a_syczenie(c, t):
-    # 3 s petla: 3 narastajace biale blyski, potem chwila spokoju
+    # 3 s loop: 3 rising white flashes, then a moment of calm
     u = t % 3.0
     k = 0.0
     if u < 2.2:
         n = u / 2.2 * 3
         k = (math.sin(math.pi * (n % 1))) ** 2 * (0.4 + 0.2 * int(n))
     col = BASE[c]
-    if c in FACE:                               # twarz bieleje mniej - zostaje czytelna
+    if c in FACE:                               # the face whitens less - stays readable
         k *= 0.35
     return mix(col, WHITE, k)
 
-EXPL_C = (4.5, 11.0)                            # srodek wybuchu (srodek tulowia)
+EXPL_C = (4.5, 11.0)                            # explosion centre (middle of the body)
 def a_wybuch(c, t):
-    # 9 s: spokoj -> syczenie -> blysk -> kula ognia -> dym -> ciemnosc -> odbudowa
+    # 9 s: calm -> hiss -> flash -> fireball -> smoke -> darkness -> rebuild
     x, y = c
     col = BASE[c]
     if t < 1.2:
         return col
-    if t < 3.6:                                 # syczenie
+    if t < 3.6:                                 # hiss
         k = hiss_level(t, 1.2, 3.6)
         if c in FACE: k *= 0.5
         return mix(col, WHITE, k)
-    if t < 3.75:                                # blysk
+    if t < 3.75:                                # flash
         return WHITE
     d = math.hypot(x + 0.5 - EXPL_C[0], (y + 0.5 - EXPL_C[1]) * 0.8)
-    if t < 5.4:                                 # kula ognia rosnie i stygnie
+    if t < 5.4:                                 # fireball grows and cools
         u = (t - 3.75) / 1.65
         R = 1.5 + 14 * (1 - (1 - u) ** 2)
         heat = d / R + u * 0.55 + (rnd(c, int(t * 12)) - 0.5) * 0.25
         if d > R:
             heat = 1.0
         return fire(heat)
-    if t < 6.6:                                 # dym i zarzace sie iskry
+    if t < 6.6:                                 # smoke and glowing sparks
         u = (t - 5.4) / 1.2
         r = rnd(c, int(t * 8))
         smoke = np.array([70, 66, 62], float) * (1 - u) * (0.5 + 0.5 * r)
@@ -206,13 +206,13 @@ def a_wybuch(c, t):
         return mix(OFF, smoke + OFF, 1.0) if u < 1 else OFF
     if t < 7.3:
         return OFF
-    # odbudowa: piksele zapalaja sie od stop do glowy, z losowym rozrzutem
+    # rebuild: pixels light up from feet to head, with random spread
     u = (t - 7.3) / 1.5
     thr = (H - 1 - y) / (H - 1) * 0.8 + rnd(c, 5) * 0.2
     return dim(col, smooth((u - thr) / 0.15))
 
 def a_naladowany(c, t):
-    # 4 s: "naladowany creeper" - niebieska elektryczna poswiata plynie ukosnie
+    # 4 s: "charged creeper" - a blue electric glow flows diagonally
     x, y = c
     base = dim(BASE[c], 0.55)
     if c in FACE:
@@ -226,13 +226,13 @@ def a_naladowany(c, t):
     return mix(base, mix(blue, WHITE, spark * 0.6), k)
 
 def a_test_tasmy(c, t):
-    # 6.6 s: "waz" biegnie po tasmie od diody 0 do 147 (kolor teczy wg numeru diody), potem pauza.
-    # Na lampie po wgraniu GIF-a waz musi isc dokladnie tak jak w podgladzie - inaczej
-    # kolejnosc lutowania nie zgadza sie z ledmap.json.
+    # 6.6 s: a "snake" runs along the strip from LED 0 to 147 (rainbow colour by LED number), then a pause.
+    # On the lamp, after uploading the GIF, the snake must move exactly as in the preview - otherwise
+    # the soldering order does not match ledmap.json.
     i = PIDX[c]
-    head = t * 25.0                              # 25 diod/s
+    head = t * 25.0                              # 25 LEDs/s
     base = dim(BASE[c], 0.12)
-    if i == 0 and (t * 4) % 1 < 0.5:             # pierwsza dioda mruga na bialo (start)
+    if i == 0 and (t * 4) % 1 < 0.5:             # the first LED blinks white (start)
         base = mix(base, WHITE, 0.6)
     d = head - i
     if 0 <= d < 10:
@@ -241,12 +241,12 @@ def a_test_tasmy(c, t):
     return base
 
 
-# ---------------- animacje dodane 9.12.2026 ----------------
-FOOT_L = {(x, y) for x in range(0, 3) for y in range(17, 20)}     # lewa stopa (patrzac na front)
-FOOT_R = {(x, y) for x in range(7, 10) for y in range(17, 20)}     # prawa stopa
+# ---------------- animations added 2026-12-09 ----------------
+FOOT_L = {(x, y) for x in range(0, 3) for y in range(17, 20)}     # left foot (looking at the front)
+FOOT_R = {(x, y) for x in range(7, 10) for y in range(17, 20)}     # right foot
 
 def _step(c, t, steps, amp=lambda k: 1.0):
-    """Wspolne dla tupania: steps = lista (czas, 'L'/'R'). Zwraca jasnosc dodatkowa 0..1."""
+    """Shared by the stomping ones: steps = list of (time, 'L'/'R'). Returns extra brightness 0..1."""
     x, y = c
     k = 0.0
     for n, (t0, side) in enumerate(steps):
@@ -255,15 +255,15 @@ def _step(c, t, steps, amp=lambda k: 1.0):
             continue
         a = amp(n)
         foot = FOOT_L if side == "L" else FOOT_R
-        if c in foot:                                   # stopa rozblyskuje i gasnie
+        if c in foot:                                   # the foot flashes and fades
             k = max(k, a * math.exp(-dt / 0.35))
-        if y < 17 and 2 <= x <= 7:                      # fala w gore przez tulow i glowe
-            front = 17 - dt * 20.0                      # 20 wierszy/s
+        if y < 17 and 2 <= x <= 7:                      # wave up through the body and head
+            front = 17 - dt * 20.0                      # 20 rows/s
             k = max(k, a * 0.85 * math.exp(-((y - front) / 1.3) ** 2) * (1 - dt / 1.2))
     return k
 
 def a_tupanie(c, t):
-    # 4 s: krok co 0.5 s, nogi na zmiane (prawa, lewa...), po kazdym kroku fala przez tulow
+    # 4 s: a step every 0.5 s, alternating feet (right, left...), after each step a wave through the body
     steps = [(i * 0.5 - 4.0 * r, "R" if i % 2 == 0 else "L") for r in (0, 1) for i in range(8)]
     k = _step(c, t, steps)
     if c in FACE:
@@ -273,7 +273,7 @@ def a_tupanie(c, t):
     return mix(base, np.clip(light, 0, 255), k)
 
 def a_dzwiek_podglad(c, t):
-    # tylko podglad trybu AudioReactive: symulowany bit 120 BPM o zmiennej sile
+    # only a preview of the AudioReactive mode: simulated 120 BPM beat of varying strength
     steps = [(i * 0.5 - 4.0 * r, "R" if i % 2 == 0 else "L") for r in (0, 1) for i in range(8)]
     amps = [1.0, 0.45, 0.8, 0.3, 1.0, 0.6, 0.9, 0.35]
     k = _step(c, t, steps, amp=lambda n: amps[n % 8])
@@ -285,43 +285,43 @@ def a_dzwiek_podglad(c, t):
 
 EYE_GLOW = np.array([150, 255, 120], float)
 def a_skradanie(c, t):
-    # 8 s: normalnie -> ciemnosc wspina sie od stop do glowy -> swieca tylko oczy -> nagly rozblysk
+    # 8 s: normal -> darkness climbs from feet to head -> only the eyes glow -> sudden flash
     x, y = c
     col = BASE[c]
     if t < 1.0 or t >= 6.6:
         return col
     if t < 6.0:
-        line = H - (t - 1.0) / 3.0 * (H + 1)            # ciemnosc dochodzi do gory w 4.0 s
-        k = smooth((y - line) / 2.0)                    # 1 = ciemne
+        line = H - (t - 1.0) / 3.0 * (H + 1)            # darkness reaches the top in 4.0 s
+        k = smooth((y - line) / 2.0)                    # 1 = dark
         if c in EYES:
             g = smooth((t - 2.5) / 1.5) * (0.75 + 0.25 * math.sin(2 * math.pi * t * 1.3))
             return mix(dim(col, 1 - k), EYE_GLOW, g)
         return dim(col, 1 - k)
-    u = (t - 6.0) / 0.6                                 # rozblysk: biel -> kolor bazowy
+    u = (t - 6.0) / 0.6                                 # flash: white -> base colour
     return mix(WHITE, col, smooth(u))
 
 RAIN = np.array([70, 140, 255], float)
 def a_deszcz(c, t):
-    # 6 s petla: niebieskie krople splywaja po calej postaci, twarz zostaje zielona
+    # 6 s loop: blue drops run down the whole figure, the face stays green
     x, y = c
     if c in FACE:
         return BASE[c]
     base = BASE[c] if y < 8 else dim(BASE[c], 0.55)
     k = 0.0
-    for d in range(2):                                  # 2 krople na kolumne na petle (+ przesuniecie)
-        per = 6.0 / (2 + (x * 7 + d) % 2)               # 3 s albo 2 s - petla 6 s sie domyka
+    for d in range(2):                                  # 2 drops per column per loop (+ offset)
+        per = 6.0 / (2 + (x * 7 + d) % 2)               # 3 s or 2 s - the 6 s loop closes
         ph = (rnd((x, d), 3) * per + t) % per
-        head = ph / per * (H + 6) - 3                   # od nad glowa do pod stopy
+        head = ph / per * (H + 6) - 3                   # from above the head to below the feet
         dist = head - y
         if 0 <= dist < 3.5:
             k = max(k, (1 - dist / 3.5) ** 1.6)
     return mix(base, RAIN, k * (0.6 if y < 8 else 0.9))
 
-ZASYP_TEMPO = 0.7                               # wolniej o 30%
+ZASYP_TEMPO = 0.7                               # 30% slower
 
 def a_zasypianie(c, t):
-    # ~19 s petla: dwa ciezkie mrugniecia, oczy sie zamykaja, creeper przygasa (ale nie gasnie),
-    # chwile spi, potem powoli wraca do pelnej jasnosci i otwiera oczy
+    # ~19 s loop: two heavy blinks, the eyes close, the creeper dims (but does not go off),
+    # sleeps for a moment, then slowly returns to full brightness and opens its eyes
     t = t * ZASYP_TEMPO
     lid = 0.0
     for t0, w in ((1.5, 0.25), (3.2, 0.4)):
@@ -330,15 +330,15 @@ def a_zasypianie(c, t):
     col = BASE[c]
     if eyes_closed(c, lid):
         col = LID
-    LOW = 0.4                                            # bez zejscia do zera = bez migotania
+    LOW = 0.4                                            # not going down to zero = no flicker
     k = 1.0 - (1 - LOW) * smooth((t - 5.0) / 4.0) * (1 - smooth((t - 10.0) / 2.8))
     if c in FACE and c not in EYES:
         k *= 0.9
     return dim(col, k)
 
 def a_zasypianie_noc(c, t):
-    # wersja na noc (5% jasnosci): bez przygasania, bo przy tak niskiej jasnosci
-    # diody nie maja posrednich odcieni i migaja. Tylko powieki: mrugniecia, sen, otwarcie.
+    # night version (5% brightness): no dimming, because at such low brightness
+    # the LEDs have no intermediate shades and flicker. Only the eyelids: blinks, sleep, opening.
     t = t * ZASYP_TEMPO
     lid = 0.0
     for t0, w in ((1.5, 0.25), (3.2, 0.4)):
@@ -350,7 +350,7 @@ def a_zasypianie_noc(c, t):
     return col
 
 ANIMS = [
-    # nazwa pliku, funkcja, dlugosc [s], tytul
+    # file name, function, length [s], title
     ("wybuch", a_wybuch, 9.0, "Syczenie i wybuch"),
     ("syczenie", a_syczenie, 3.0, "Syczenie (petla)"),
     ("mruganie", a_mruganie, 4.0, "Mruganie"),
@@ -365,11 +365,11 @@ ANIMS = [
     ("zasypianie_noc", a_zasypianie_noc, 13.0 / ZASYP_TEMPO, "Zasypianie (noc, bez przygasania)"),
     ("dzwiek", a_dzwiek_podglad, 4.0, "Reakcja na dzwiek (podglad)"),
 ]
-PREVIEW_ONLY = {"dzwiek"}                     # bez GIF-a WLED (to preset AudioReactive)
+PREVIEW_ONLY = {"dzwiek"}                     # no WLED GIF (this is an AudioReactive preset)
 
 
 def strip_diagram(path):
-    """Schemat: numery diod i przebieg tasmy (patrzac na front lampy)."""
+    """Diagram: LED numbers and the strip path (looking at the lamp front)."""
     S, M = 46, 40
     im = Image.new("RGB", (W * S + 2 * M + 170, H * S + 2 * M), (250, 250, 247))
     d = ImageDraw.Draw(im)
@@ -397,14 +397,14 @@ def strip_diagram(path):
 
 
 
-# ---------------- rysowanie klatek ----------------
+# ---------------- drawing frames ----------------
 def preview_frame(colors):
     layer = Image.new("RGB", night.size, (0, 0, 0)); d = ImageDraw.Draw(layer)
     for c, col in colors.items():
         d.polygon(cell_quad(*c), fill=tuple(int(v) for v in np.clip(col, 0, 255)))
     img = BG_FULL.copy()
     img.paste(layer, (0, 0), MASK)
-    # poswiata (tylko jasne, nasycone diody), lekko wychodzi poza rame
+    # glow (only bright, saturated LEDs), goes slightly beyond the frame
     glow_src = Image.fromarray(np.clip((np.array(layer).astype(float) - 60) * 0.9, 0, 255).astype(np.uint8))
     small = glow_src.resize((night.size[0] // 8, night.size[1] // 8), Image.BILINEAR)
     glow = small.filter(ImageFilter.GaussianBlur(5)).resize(night.size, Image.BILINEAR)
@@ -414,7 +414,7 @@ def preview_frame(colors):
     return img.resize((int(img.width * SCALE), int(img.height * SCALE)), Image.LANCZOS)
 
 def to_led(col):
-    """Kolor 'jak widac przez dyfuzor' -> kolor zadany diodzie (bardziej nasycony, zgaszone = czarne)."""
+    """Colour 'as seen through the diffuser' -> colour sent to the LED (more saturated, off = black)."""
     r, g, b = [v / 255 for v in np.clip(col, 0, 255)]
     h, s, v = colorsys.rgb_to_hsv(r, g, b)
     if v < 0.13 and s < 0.25:
@@ -463,7 +463,7 @@ def main():
                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
                             os.path.join(OUT_PV, f"anim_{name}.mp4")], check=True)
             shutil.rmtree(tmp)
-        # kadry
+        # frames
         picks = [int(n * k) for k in (0.1, 0.3, 0.5, 0.7, 0.9)]
         if name == "wybuch":
             picks = [int(t * FPS) for t in (0.5, 3.3, 3.7, 4.3, 5.0, 6.0, 8.2)]
@@ -477,7 +477,7 @@ def main():
         for j, p in enumerate(picks):
             sheet.paste(pv[p], (j * pv[0].width, 0))
         sheet.save(os.path.join(OUT_PV, f"kadry_{name}.png"))
-        print(name, n, "klatek")
+        print(name, n, "frames")
 
 if __name__ == "__main__":
     main()

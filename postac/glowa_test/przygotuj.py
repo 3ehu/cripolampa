@@ -1,9 +1,9 @@
-"""Test samej glowy creepera (8 x 8, 64 diody): pliki dla WLED i obraz LittleFS.
+"""Test of the creeper head alone (8 x 8, 64 LEDs): files for WLED and a LittleFS image.
 
-Uruchomienie: python przygotuj.py <plik_obrazu_littlefs.bin>
-Wymaga: pillow, littlefs-python
-Glowa wycieta z GIF-ow calej postaci (kolumny 1-8, wiersze 0-7).
-Kolejnosc diod: start PRAWA dolna (od frontu), pionowa serpentyna. Inaczej niz w ledmap.json calosci (tam lewa dolna).
+Run: python przygotuj.py <littlefs_image_file.bin>
+Needs: pillow, littlefs-python
+The head is cut out of the whole-figure GIFs (columns 1-8, rows 0-7).
+LED order: start at the RIGHT bottom (from the front), vertical serpentine. Different from the whole-figure ledmap.json (there: left bottom).
 """
 import json
 import sys
@@ -16,10 +16,10 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "animacje" / "wled_gif"
 OUT = HERE / "wled"
 PIN, N = 4, 8
-MA = 800                       # limit pradu na czas testu
+MA = 800                       # current limit during the test
 BRI = 100
 
-ANIMS = [  # plik, nazwa, czas w playliscie [0,1 s]
+ANIMS = [  # file, name, playlist time [0.1 s]
     ("wybuch", "Wybuch", 90),
     ("mruganie", "Mruganie", 80),
     ("naladowany", "Naladowany", 80),
@@ -29,11 +29,11 @@ ANIMS = [  # plik, nazwa, czas w playliscie [0,1 s]
 ]
 
 
-EYES = [(x, y) for x in (1, 2, 5, 6) for y in (2, 3)]      # w ukladzie glowy 8 x 8
+EYES = [(x, y) for x in (1, 2, 5, 6) for y in (2, 3)]      # in the 8 x 8 head frame
 
 
 def eyes_off(im, name, t):
-    """Ciemne oczy calkiem zgaszone (kontrast). Powieka w mruganiu i efekty wybuchu zostaja."""
+    """Dark eyes fully off (contrast). Eyelid in the blink and explosion effects stay."""
     if name == "wybuch" and 3600 <= t < 7300:
         return
     for p in EYES:
@@ -53,7 +53,7 @@ def crop_gif(src, dst):
     frames[0].save(dst, save_all=True, append_images=frames[1:], duration=durs,
                    loop=0, optimize=False, disposal=1)
     g = Image.open(dst)
-    print(dst.name, g.size, g.n_frames, "klatek", sum(durs), "ms", dst.stat().st_size, "B")
+    print(dst.name, g.size, g.n_frames, "frames", sum(durs), "ms", dst.stat().st_size, "B")
 
 
 def main(img):

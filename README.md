@@ -32,7 +32,18 @@
 | `cripolampa.py`, `out_S/` | Small creeper head lamp "S" (143 mm) / "L" (285 mm), see `out_S/README.md`. |
 | `firmware/` | WLED usermod `creeper_wybuch` (explosion on loud sound, night mode, buzzer, effects). |
 | `elektronika_dodatki/`, `podglad_plyty/` | Microphone/touch sensor placement, LED plate previews. |
-| `zakupy/` | Bill of materials with approximate PLN prices (Polish). |
+| `zakupy/` | Bill of materials with approximate prices in PLN. |
+
+## Polish file names
+
+The project started in Polish, so file and folder names stayed Polish (scripts depend on them).
+A short glossary: *postac* = figure (creeper), *jednorozec* = unicorn, *glowa* = head, *tulow* = body,
+*stopy* = feet, *gora / dol* = top / bottom, *rama* = frame, *przegrody* = dividers, *plyta LED* = LED plate,
+*pokrywa* = back cover, *linie* = grid lines, *zlozenie* = assembly, *animacje* = animations,
+*podglad* = preview, *kadry* = frames, *wybuch* = explosion, *zakupy* = shopping list, *wgraj* = upload,
+*przygotuj* = prepare.
+WLED preset, segment and effect names (e.g. *Magiczna iskra* = magic spark, *Wolny oddech* = slow breath)
+are also kept in Polish, because the upload scripts and saved presets refer to them by name.
 
 ## Hardware (per lamp)
 
@@ -43,8 +54,8 @@
 - PETG: natural (diffuser front), black/coloured (frame, cover), white (dividers, LED plate)
 - M3 heat-set inserts + M3x8 countersunk screws
 
-Full list: `zakupy/lista_zakupow_lampy.xlsx`. Assembly steps: `postac/model_creeper/README.md`
-and `jednorozec/model_A80/README.md` (Polish).
+Full list: `zakupy/lista_zakupow_lampy.xlsx` (spreadsheet in Polish, prices in PLN). Assembly steps:
+`postac/model_creeper/README.md` and `jednorozec/model_A80/README.md`.
 
 ## Software
 
@@ -70,15 +81,3 @@ See [LICENSE](LICENSE). The licenses cover only the author's own work; they gran
 to Mojang/Microsoft trademarks or characters (including the creeper figure).
 The usermod must stay EUPL-1.2 because it is compiled into WLED, which is EUPL-1.2.
 
----
-
-## Po polsku
-
-**Cripolampa** to niekomercyjny projekt fanowski: lampy ścienne w stylu pixel-art
-(creeper i jednorożec) drukowane w 3D, z taśmą WS2812B, ESP32-S3 i WLED, z efektami
-reagującymi na dźwięk. Nie jest to oficjalny produkt Minecraft, projekt nie jest
-zatwierdzony przez Mojang ani Microsoft ani z nimi powiązany. Postać creepera jest
-znakiem Mojang/Microsoft i licencje tego repo nie dają do niej żadnych praw.
-
-Modele i grafiki: CC BY 4.0, skrypty: MIT, usermod WLED: EUPL-1.2 (wymóg licencji WLED).
-Instrukcje montażu są w plikach README w `postac/model_creeper/` i `jednorozec/model_A80/`.

@@ -1,11 +1,11 @@
-"""Cripolampa - jednorozec: podglady animacji LED (GIF) dla wersji A i B.
-Uruchomienie (w tym folderze): python3 animacje.py  -> out_A/anim_*.gif, out_B/anim_*.gif
+"""Cripolampa - unicorn: LED animation previews (GIF) for versions A and B.
+Run (in this folder): python3 animacje.py  -> out_A/anim_*.gif, out_B/anim_*.gif
 """
 import os, math, colorsys, random
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
 import jednorozec as J
 
-J.S = 1.6                       # mniejsza skala dla GIF
+J.S = 1.6                       # smaller scale for GIFs
 S = J.S
 FRAMES, MS = 48, 70
 BG = (14, 15, 20)
@@ -46,10 +46,10 @@ def blink(p, t, col):
     if p.ch == 'E' and 0.40 < t < 0.46: return J.COL['S']
     return col
 
-# --------- efekty: f(p, t) -> kolor; t w [0,1) zapetlone ----------
+# --------- effects: f(p, t) -> colour; t in [0,1) looped ----------
 def ef_grzywa(p, t):
     if p.ch in "ROYGBV":
-        return hsv(p.u * 0.9 - p.v * 0.9 - t)          # tecza plynie po grzywie i ogonie
+        return hsv(p.u * 0.9 - p.v * 0.9 - t)          # rainbow flows over mane and tail
     if p.ch in "hH":
         return scale(J.COL[p.ch], 0.8 + 0.2 * math.sin(2 * math.pi * t))
     return blink(p, t, J.COL[p.ch])
@@ -59,11 +59,11 @@ def ef_iskra(p, t):
     hx, hy = HORN['xy']
     d = math.dist((p.x, p.y), (hx, hy)) / HORN['dmax']
     front = t * 1.6 - 0.15
-    w = math.exp(-((d - front) / 0.07) ** 2)                 # fala blasku od rogu
+    w = math.exp(-((d - front) / 0.07) ** 2)                 # glow wave from the horn
     base = J.COL[p.ch]
     col = mix(base, (255, 225, 140) if p.ch not in "ROYGBV" else (255, 255, 255), w * 0.85)
     col = scale(col, 0.75 + 0.6 * w)
-    tw = (t * 3 + p.rnd) % 1.0                                # iskierki
+    tw = (t * 3 + p.rnd) % 1.0                                # sparkles
     if p.rnd > 0.72 and tw < 0.08:
         col = mix(col, (255, 255, 255), 1 - tw / 0.08)
     if p.ch in "hH":
@@ -75,21 +75,21 @@ def ef_tecza(p, t):
     return hsv(p.u * 0.8 + p.v * 0.2 - t, 0.7)
 
 def ef_sen(p, t):
-    k = 0.18 + 0.82 * (0.5 - 0.5 * math.cos(2 * math.pi * t))  # oddech
+    k = 0.18 + 0.82 * (0.5 - 0.5 * math.cos(2 * math.pi * t))  # breathing
     base = J.COL[p.ch]
-    if p.ch == 'E': base = J.COL['S']                          # oczy zamkniete
+    if p.ch == 'E': base = J.COL['S']                          # eyes closed
     col = mix(base, (120, 140, 255), 0.25)
     return scale(col, k)
 
 def ef_galop(p, t):
     if p.leg is not None:
-        phase = [0.0, 0.5, 0.5, 0.0][p.leg]                       # nogi po przekatnej w fazie
+        phase = [0.0, 0.5, 0.5, 0.0][p.leg]                       # diagonal legs in phase
         w = math.sin(2 * math.pi * (2 * t + phase) - p.legrow * 0.9)
         k = 0.15 + 0.85 * max(0.0, w) ** 1.5
         col = J.COL[p.ch] if p.ch not in "sf" else J.COL['W' if p.ch == 's' else 'F']
         return scale(col, k)
     if p.ch in "ROYGBV":
-        return hsv(p.u - p.v - 2 * t)                             # szybka tecza "na wietrze"
+        return hsv(p.u - p.v - 2 * t)                             # fast rainbow "in the wind"
     return blink(p, t, J.COL[p.ch])
 
 EFFECTS = [
@@ -100,7 +100,7 @@ EFFECTS = [
     ("sen", "Sen (lampka nocna)", ef_sen),
 ]
 
-# ---------------- renderer klatek ----------------
+# ---------------- frame renderer ----------------
 class Renderer:
     def __init__(self, segs):
         self.cv = cv = J.Canvas(segs, pad=45)
@@ -156,12 +156,12 @@ def run(tag, segs):
         frames = []
         for i in range(FRAMES):
             t = i / FRAMES
-            frames.append(label(R.frame([fn(p, t) for p in px]), f"{tag}: {name}", "podglad animacji, noca"))
+            frames.append(label(R.frame([fn(p, t) for p in px]), f"{tag}: {name}", "animation preview, at night"))
         allframes[key] = frames
         q = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT) for f in frames]
         q[0].save(os.path.join(out, f"anim_{tag}_{key}.gif"), save_all=True, append_images=q[1:],
                   duration=MS, loop=0, optimize=True)
-    # zestawienie wszystkich (3 + 2)
+    # all of them together (3 + 2)
     w, h = allframes[EFFECTS[0][0]][0].size
     sc = 0.6
     tw, th = int(w * sc), int(h * sc)
@@ -173,7 +173,7 @@ def run(tag, segs):
         grid.append(g.quantize(colors=160, method=Image.Quantize.MEDIANCUT))
     grid[0].save(os.path.join(out, f"anim_{tag}_wszystkie.gif"), save_all=True, append_images=grid[1:],
                  duration=MS, loop=0, optimize=True)
-    # klatki poglądowe PNG (po jednej z kazdej animacji)
+    # PNG preview frames (one from each animation)
     sheet = Image.new('RGB', (tw * 3, th * 2), BG)
     for k, (key, _, _) in enumerate(EFFECTS):
         sheet.paste(allframes[key][FRAMES // 3].resize((tw, th), Image.LANCZOS), ((k % 3) * tw, (k // 3) * th))

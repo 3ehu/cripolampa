@@ -1,11 +1,11 @@
-"""Wgrywa firmware v20 (Magiczna iskra) i presety: kopia -> OTA -> kontrola ID efektow -> presety -> preset 6."""
+"""Uploads firmware v20 (Magiczna iskra) and presets: backup -> OTA -> check effect IDs -> presets -> preset 6."""
 import json, os, sys, time, uuid, urllib.request
-# Uzycie: python wgraj_v20.py <adres-lampy> [firmware.bin]
-# albo ustaw zmienne srodowiskowe z lampy.env.example: LAMPA_JEDNOROZEC_HOST, LAMPA_JEDNOROZEC_MAC (opcjonalnie).
-# Firmware zbuduj sam z firmware/ (patrz firmware/README.md); gotowych .bin nie ma w repo.
+# Usage: python wgraj_v20.py <lamp-address> [firmware.bin]
+# or set environment variables from lampy.env.example: LAMPA_JEDNOROZEC_HOST, LAMPA_JEDNOROZEC_MAC (optional).
+# Build the firmware yourself from firmware/ (see firmware/README.md); no prebuilt .bin files in the repo.
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LAMPA_JEDNOROZEC_HOST")
-if not HOST: sys.exit("Podaj adres lampy: python wgraj_v20.py <adres-lampy> [firmware.bin]")
+if not HOST: sys.exit("Give the lamp address: python wgraj_v20.py <lamp-address> [firmware.bin]")
 H = "http://" + HOST
 FW = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "../../firmware/build/firmware.bin")
 MAC = os.environ.get("LAMPA_JEDNOROZEC_MAC", "").lower().replace(":", "")
@@ -17,8 +17,8 @@ def upload(url, field, name, data):
     body = (f'--{b}\r\nContent-Disposition: form-data; name="{field}"; filename="{name}"\r\n'
             f'Content-Type: application/octet-stream\r\n\r\n').encode() + data + f"\r\n--{b}--\r\n".encode()
     return urllib.request.urlopen(urllib.request.Request(H + url, body, {"Content-Type": f"multipart/form-data; boundary={b}"}), timeout=120).read().decode("utf8", "replace")
-info = get("/json/info"); assert not MAC or info["mac"] == MAC, "to nie jednorozec: " + info["name"]
-print("przed:", {k: get("/json/state")[k] for k in ("on", "ps", "bri")})
+info = get("/json/info"); assert not MAC or info["mac"] == MAC, "this is not the unicorn: " + info["name"]
+print("before:", {k: get("/json/state")[k] for k in ("on", "ps", "bri")})
 bak = os.path.join(HERE, "kopia_przed_iskra6"); os.makedirs(bak, exist_ok=True)
 for p, n in (("/json/cfg", "cfg.json"), ("/presets.json", "presets.json")): open(os.path.join(bak, n), "wb").write(raw(p))
 um = get("/json/cfg")["um"]

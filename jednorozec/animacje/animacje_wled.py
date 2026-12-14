@@ -1,36 +1,36 @@
-"""Cripolampa - jednorozec, wersja A (prosta siatka 20 x 19, 186 diod WS2812B).
-Propozycje animacji pod WLED: mapa LED (ledmap.json), segmenty, presets.json i podglady GIF.
+"""Cripolampa - unicorn, version A (simple 20 x 19 grid, 186 WS2812B LEDs).
+WLED animations: LED map (ledmap.json), segments, presets.json and GIF previews.
 
-Podglady NIE sa "ladnymi" efektami narysowanymi recznie: kazda klatka liczona jest wzorami
-efektow WLED (Solid, Blink, Breathe, Rainbow, Running) na logicznej kolejnosci diod z ledmap.json,
-wiec tak to powinno wygladac na lampie po wgraniu plikow.
+The previews are NOT "pretty" hand-drawn effects: every frame is computed with the formulas
+of the WLED effects (Solid, Blink, Breathe, Rainbow, Running) on the logical LED order from ledmap.json,
+so this is how it should look on the lamp after uploading the files.
 
-Uruchomienie (w tym folderze):  python3 animacje_wled.py   (Pillow + shapely)
+Run (in this folder):  python3 animacje_wled.py   (Pillow + shapely)
 """
 import os, sys, json, math, colorsys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-import animacje as AN           # renderer klatek (ustawia J.S = 1.6)
+import animacje as AN           # frame renderer (sets J.S = 1.6)
 import jednorozec as J
 from PIL import Image, ImageDraw
 
 SEG = J.version_A()[0]
-FT = 1000 // 42                 # FRAMETIME WLED (42 fps)
+FT = 1000 // 42                 # WLED FRAMETIME (42 fps)
 
-# ------------------------------------------------------------------ kolejnosc fizyczna
+# ------------------------------------------------------------------ physical order
 def physical_order():
-    """Tasma w pionowych kolumnach od lewej, serpentyna, pierwsza kolumna z gory w dol
-    (tak jak chain() w jednorozec.py dla wersji A)."""
+    """Strip in vertical columns from the left, serpentine, first column top to bottom
+    (like chain() in jednorozec.py for version A)."""
     seq, down = [], True
     for run in J.strip_runs(SEG):
         seq += run if down else run[::-1]; down = not down
-    return seq                     # lista (r, c), indeks = numer diody na tasmie
+    return seq                     # list of (r, c), index = LED number on the strip
 
 PHYS = physical_order()
 assert len(PHYS) == 186
 PIDX = {rc: i for i, rc in enumerate(PHYS)}
 
-# ------------------------------------------------------------------ segmenty logiczne
+# ------------------------------------------------------------------ logical segments
 HORN_RC = (0, 18)
 def dist_horn(rc): return math.hypot(rc[0] - HORN_RC[0], rc[1] - HORN_RC[1])
 LEGS = {'Noga tylna': (5, 6), 'Noga przednia dalsza': (15, 16),
@@ -43,19 +43,19 @@ def build_segments():
         cells = sorted([rc for rc, ch in pix.items() if rc not in used and pred(rc, ch)], key=key)
         used.update(cells); return (name, cells)
     segs = [
-        # tecza plynie od grzywki na czole do konca ogona; indeks 0 = koniec ogona
+        # the rainbow flows from the forelock to the tail tip; index 0 = tail tip
         take("Grzywa i ogon", lambda rc, ch: ch in "ROYGBV", lambda rc: (rc[1] - rc[0], rc[0])),
-        take("Rog", lambda rc, ch: ch in "hH", lambda rc: -rc[0]),            # od nasady do czubka
+        take("Rog", lambda rc, ch: ch in "hH", lambda rc: -rc[0]),            # from base to tip
         take("Oko", lambda rc, ch: ch == 'E', lambda rc: rc),
         take("Chrapy", lambda rc, ch: ch == 'N', lambda rc: rc),
         take("Kopyta", lambda rc, ch: ch in "Ff", lambda rc: rc[1]),
     ]
     for name, cols in LEGS.items():
         segs.append(take(name, lambda rc, ch, cols=cols: rc[0] >= 15 and rc[1] in cols, lambda rc: rc))
-    segs.append(take("Cialo", lambda rc, ch: ch == 'W', dist_horn))          # od rogu w dal
+    segs.append(take("Cialo", lambda rc, ch: ch == 'W', dist_horn))          # outward from the horn
     segs.append(take("Cien", lambda rc, ch: ch in "Ss", dist_horn))
     assert len(used) == 186, len(used)
-    # kolejnosc segmentow na mapie (pary nog po przekatnej obok siebie)
+    # segment order on the map (diagonal leg pairs next to each other)
     want = ["Grzywa i ogon", "Rog", "Oko", "Chrapy", "Cialo", "Cien",
             "Noga tylna", "Noga przednia dalsza", "Noga tylna dalsza", "Noga przednia", "Kopyta"]
     by = dict(segs)
@@ -66,8 +66,8 @@ def build_segments():
     return out
 
 SEGS = build_segments()
-LOGICAL = [rc for s in SEGS for rc in s['cells']]           # logiczny indeks -> (r, c)
-LEDMAP = [PIDX[rc] for rc in LOGICAL]                       # logiczny -> fizyczny (format WLED)
+LOGICAL = [rc for s in SEGS for rc in s['cells']]           # logical index -> (r, c)
+LEDMAP = [PIDX[rc] for rc in LOGICAL]                       # logical -> physical (WLED format)
 SEGOF = {}
 for k, s in enumerate(SEGS):
     for i, rc in enumerate(s['cells']):
@@ -76,10 +76,10 @@ for k, s in enumerate(SEGS):
 C = {k: list(v) for k, v in J.COL.items()}
 BLACK = [0, 0, 0]
 
-# ------------------------------------------------------------------ efekty WLED (uproszczone wzory z FX.cpp)
+# ------------------------------------------------------------------ WLED effects (simplified formulas from FX.cpp)
 def hsv(h, s=1.0, v=1.0):
     r, g, b = colorsys.hsv_to_rgb(h % 1.0, s, v); return [int(r * 255), int(g * 255), int(b * 255)]
-def blend(a, b, t8):  # jak color_blend(a, b, t): t=0 -> a, t=255 -> b
+def blend(a, b, t8):  # like color_blend(a, b, t): t=0 -> a, t=255 -> b
     t = t8 / 255; return [int(a[i] * (1 - t) + b[i] * t) for i in range(3)]
 def sin8(a): return int(128 + 127.5 * math.sin(2 * math.pi * (a % 256) / 256))
 
@@ -116,13 +116,13 @@ def fx_running(seg, i, n, ms):
 FX = {0: ("Solid", fx_solid), 1: ("Blink", fx_blink), 2: ("Breathe", fx_breathe),
       9: ("Rainbow", fx_rainbow), 15: ("Running", fx_running)}
 
-# ------------------------------------------------------------------ presety
+# ------------------------------------------------------------------ presets
 def base():
-    """Statyczny obraz: kazdy segment w kolorze z rysunku."""
+    """Static image: every segment in the colour of the drawing."""
     return {
-        "Grzywa i ogon": dict(fx=9, sx=0, ix=128, col=[C['R'], BLACK]),    # bardzo wolny dryf teczy
+        "Grzywa i ogon": dict(fx=9, sx=0, ix=128, col=[C['R'], BLACK]),    # very slow rainbow drift
         "Rog": dict(fx=0, col=[C['h'], C['H']]),
-        "Oko": dict(fx=1, sx=30, ix=12, col=[C['S'], C['E']]),             # mrugniecie co ok. 4,5 s
+        "Oko": dict(fx=1, sx=30, ix=12, col=[C['S'], C['E']]),             # blink about every 4.5 s
         "Chrapy": dict(fx=0, col=[C['N'], BLACK]),
         "Cialo": dict(fx=0, col=[C['W'], BLACK]),
         "Cien": dict(fx=0, col=[C['S'], BLACK]),
@@ -166,14 +166,14 @@ def p_sen():
         col = J.mix(tuple(s['col'][0]), (120, 140, 255), 0.25)
         b[n] = dict(fx=2, sx=0, ix=128, col=[list(col), BLACK])
     b["Grzywa i ogon"]["pal"] = 11
-    b["Oko"] = dict(fx=2, sx=0, ix=128, col=[C['S'], BLACK])                 # oko zamkniete
+    b["Oko"] = dict(fx=2, sx=0, ix=128, col=[C['S'], BLACK])                 # eye closed
     return b
 
 def p_teczowy():
-    return None   # jeden segment na mapie 1 (fizyczna kolejnosc = kolumny od lewej)
+    return None   # one segment on map 1 (physical order = columns from the left)
 
 PRESETS = [
-    # id, klucz, nazwa, funkcja, jasnosc, opis
+    # id, key, name, function, brightness, description
     (1, "spokojna_lampka", "Spokojna lampka", p_spokojna, 110,
      "Kolory jak na rysunku, tecza w grzywie dryfuje bardzo wolno (pelny obrot ok. 30 s), rog lagodnie oddycha, oko mruga co ok. 4,5 s."),
     (2, "plynaca_tecza", "Plynaca tecza", p_tecza, 140,
@@ -196,7 +196,7 @@ def seg_json(k, s, st):
 
 def preset_json(pid, key, name, fn, bri):
     st = fn()
-    if st is None:   # teczowy: ledmap1 (identycznosc), jeden segment
+    if st is None:   # rainbow: ledmap1 (identity), one segment
         segs = [{"id": 0, "start": 0, "stop": 186, "n": "Calosc", "on": True, "bri": 255, "fx": 9,
                  "sx": 90, "ix": 128, "pal": 0, "col": [C['R'], BLACK, BLACK], "rev": True, "sel": True}]
         segs += [{"id": k, "stop": 0} for k in range(1, len(SEGS))]
@@ -207,9 +207,9 @@ def preset_json(pid, key, name, fn, bri):
         d["nl"] = {"on": True, "dur": 30, "mode": 1, "tbri": 0}
     return d
 
-# ------------------------------------------------------------------ podglad
+# ------------------------------------------------------------------ preview
 def colors_at(pid, fn, ms):
-    """Kolor kazdej komorki (r, c) w chwili ms, liczony wzorami WLED."""
+    """Colour of every cell (r, c) at time ms, computed with WLED formulas."""
     st = fn()
     out = {}
     if st is None:
@@ -223,14 +223,14 @@ def colors_at(pid, fn, ms):
         out[rc] = FX[s['fx']][1](s, i, n, ms)
     return out
 
-def apply_bri(c, bri):  # jasnosc globalna przeskalowana tak, by podglad byl czytelny
+def apply_bri(c, bri):  # global brightness rescaled so the preview is readable
     k = 0.45 + 0.55 * bri / 150
     return tuple(max(0, min(255, int(v * k))) for v in c)
 
-FRAMES, MS = 90, 70            # 6,3 s
+FRAMES, MS = 90, 70            # 6.3 s
 def render_all():
     R = AN.Renderer([SEG])
-    order = [rc for (rc, ch) in SEG.pix.items()]   # kolejnosc komorek w rendererze
+    order = [rc for (rc, ch) in SEG.pix.items()]   # cell order in the renderer
     allf = {}
     for pid, key, name, fn, bri, opis in PRESETS:
         frames = []
@@ -238,7 +238,7 @@ def render_all():
             ms = 1000 + f * MS
             cols = colors_at(pid, fn, ms)
             img = R.frame([apply_bri(cols[rc], bri) for rc in order])
-            frames.append(AN.label(img, f"{pid}. {name}", "podglad liczony wzorami efektow WLED"))
+            frames.append(AN.label(img, f"{pid}. {name}", "preview computed with WLED effect formulas"))
         allf[key] = frames
         q = [fr.quantize(colors=128, method=Image.Quantize.MEDIANCUT) for fr in frames]
         q[0].save(os.path.join(HERE, f"{pid}_{key}.gif"), save_all=True, append_images=q[1:],
@@ -275,7 +275,7 @@ def segment_map(R, order):
     out = Image.new('RGB', (W, max(img.height, 40 + 30 * len(SEGS)) + 60), AN.BG)
     out.paste(img, (0, 60))
     d = ImageDraw.Draw(out)
-    d.text((24, 16), "Segmenty WLED (liczby = logiczny numer diody po ledmap.json)", font=J.font(20, True),
+    d.text((24, 16), "WLED segments (numbers = logical LED number after ledmap.json)", font=J.font(20, True),
            fill=(235, 235, 240))
     y = 90
     for k, s in enumerate(SEGS):

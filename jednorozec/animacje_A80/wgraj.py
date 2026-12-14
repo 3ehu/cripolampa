@@ -1,5 +1,5 @@
-"""Wgrywa na jednorozca A80 przez siec: konfiguracje, mape LED i presety startowe.
-Uzycie: python wgraj.py <ip>   (WLED musi juz byc w Wi-Fi)"""
+"""Uploads to the unicorn A80 over the network: config, LED map and start presets.
+Usage: python wgraj.py <ip>   (WLED must already be on Wi-Fi)"""
 import sys, os, json, time, urllib.request, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,7 +29,7 @@ for p in ("/json/cfg", "/presets.json"):
     try:
         open(os.path.join(HERE, "kopia_przed_wgraniem", p.strip("/").replace("/", "_")), "wb").write(get(p))
     except Exception as e:
-        print("kopia", p, e)
+        print("backup", p, e)
 
 upload("ledmap.json", "/ledmap.json")
 upload("ledmap1.json", "/ledmap1.json")

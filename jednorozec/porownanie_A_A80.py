@@ -5,7 +5,7 @@ res = json.load(open('dane.json'))
 segs = J.version_A80()
 res['A80'] = J.render('A80', segs, ["A80"], ["Siatka 16 x 15, tasma w pionowych kolumnach"], False)
 json.dump(res, open('dane.json', 'w'), indent=1, ensure_ascii=False)
-# porownanie w tej samej skali, wyrownane do dolu
+# comparison at the same scale, aligned to the bottom
 LB = (232, 234, 238)
 ims = []
 for tag, segs in (('A', J.version_A()), ('A80', J.version_A80())):
@@ -24,7 +24,7 @@ for tag, cv, day, night in ims:
     out.paste(day, (x, 130 + H - day.height))
     nb = Image.new('RGB', (day.width, H), (14, 15, 20)); nb.paste(night, (0, H - night.height))
     out.paste(nb, (x, 150 + H))
-    d.text((x, 2 * H + 170), f"{tag}: {w:.0f} x {h:.0f} x 40 mm, {n} diod, {n/60:.1f} m tasmy",
+    d.text((x, 2 * H + 170), f"{tag}: {w:.0f} x {h:.0f} x 40 mm, {n} LEDs, {n/60:.1f} m of strip",
            font=J.font(28, True), fill=(30, 30, 30))
     x += day.width + m
 out.save('porownanie_A_A80.png')
