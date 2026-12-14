@@ -24,11 +24,10 @@
 | `postac/creeper_model.py` | Parametric CadQuery model of the current creeper. |
 | `postac/animacje/` | Animation generator (`animacje_creeper.py`), GIFs for WLED, previews (`podglad/`). |
 | `postac/wled_postac/` | Ready WLED package (presets, GIFs, 2D gaps) + scripts to build a LittleFS image or upload over Wi-Fi. |
-| `postac/out/`, `postac/cripolampa_postac.py` | Earlier creeper variant (black frame), kept for reference. |
 | `jednorozec/` | **Unicorn lamp A80**, 287 x 270 x 40 mm, 2 segments. |
 | `jednorozec/model_A80/` | STL + STEP, assembly STEP, `ledmap.json`, assembly README. |
 | `jednorozec/animacje_A80/` | WLED presets, segments, ledmaps, scripts to upload config/presets. |
-| `jednorozec/out_A`, `out_B`, `out_A80` | Design studies (pixel grids, day/night renders). |
+| `jednorozec/out_A80/` | Pixel grid, strip layout and day/night renders of the A80 silhouette (from `jednorozec.py`). |
 | `firmware/` | WLED usermod `creeper_wybuch` (explosion on loud sound, night mode, buzzer, effects). |
 | `elektronika_dodatki/`, `podglad_plyty/` | Microphone/touch sensor placement, LED plate previews. |
 | `zakupy/` | Bill of materials with approximate prices in PLN. |

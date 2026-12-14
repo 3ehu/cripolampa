@@ -1,6 +1,6 @@
 # Creeper (whole figure): 3D model for printing
 
-Wall lamp 187 × 363 × 40 mm, 10 × 20 pixel grid at 16.7 mm, 148 WS2812B LEDs (60 LED/m strip, 10 mm PCB, IP30) in 18 vertical segments. The silhouette is the same as in `../out/`. LED order changed on 2026-12-09 (start in the right foot, see below); `../out/ledmap.json` has the same new map, and the animations in `../animacje/` work without changes. Construction and standards are the same as the unicorn A80 (`../../jednorozec/model_A80/`): green PETG plays the role that Sakura Pink plays in the unicorn (frames and back covers).
+Wall lamp 187 × 363 × 40 mm, 10 × 20 pixel grid at 16.7 mm, 148 WS2812B LEDs (60 LED/m strip, 10 mm PCB, IP30) in 18 vertical segments. LED order changed on 2026-12-09 (start in the right foot, see below); the animations in `../animacje/` work without changes. Construction and standards are the same as the unicorn A80 (`../../jednorozec/model_A80/`): green PETG plays the role that Sakura Pink plays in the unicorn (frames and back covers).
 
 The lamp does not fit on a 256 mm bed in one piece, so every part is split into two segments: **glowa** (head, 153 × 153 mm) and **tulow** (body with feet, 187 × 210 mm). The split runs along the black wall between head and body, so no pixel is cut. The head sits on the side walls of the body.
 

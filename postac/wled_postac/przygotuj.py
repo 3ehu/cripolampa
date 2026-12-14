@@ -2,8 +2,6 @@
 
 Run: python przygotuj.py <littlefs_image_file.bin>
 Needs: pillow, littlefs-python
-Counterpart of ../glowa_test/przygotuj.py for the whole lamp.
-
 LED order (looking at the front): start in the RIGHT foot at the bottom, vertical serpentine column by column
 to the left through the feet and body (0-83), last column of the left foot -> right column of the head from the bottom,
 serpentine to the left through the head (84-147).
@@ -14,7 +12,7 @@ Version 4 (2026-12-09): presets 1-9 animations (7 Tupanie/stomping, 8 Skradanie/
 short = 16, hold = brightness (WLED default), double = 17.
 
 Version 2 (2026-12-09): no ledmap.json (the first version with a ledmap put the eyes at the bottom).
-The order comes from native WLED panels, as in the successful head test: panel 0 = feet+body
+The order comes from native WLED panels, as in the earlier head-only test: panel 0 = feet+body
 (10 x 12, y=8), panel 1 = head (8 x 8, x=1), both: start bottom right, vertical, serpentine.
 Missing matrix fields are described in /2d-gaps.json (-1 = no LED, 1 = LED). The script checks
 that the result of the WLED algorithm (setUpMatrix) == ../model_creeper/ledmap.json.
@@ -56,7 +54,7 @@ EYES = [(x, y) for x in (2, 3, 6, 7) for y in (2, 3)]      # in the 10 x 20 whol
 
 
 def eyes_off(im, name, t):
-    """Dark eyes fully off (contrast), as in the head test.
+    """Dark eyes fully off (contrast), as in the earlier head-only test.
     Eyelid in the blink, explosion effects and the strip test stay."""
     if name in ("test_tasmy", "skradanie", "zasypianie", "zasypianie_noc") or (name == "wybuch" and 3600 <= t < 7300):
         return

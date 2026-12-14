@@ -37,7 +37,7 @@ GIFs and the segment mask use the 2D matrix layout (x, y), so they look the same
 
 ## WLED setup
 
-**Ready package for the whole figure:** `../wled_postac/` (counterpart of `../glowa_test/`, the head-only test). `python przygotuj.py <image.bin>` builds the `wled/` folder (`cfg.json`, `presets.json`, `ledmap.json`, 7 GIFs with the eyes fully off, as in the head test) and a LittleFS image. Settings: 148 LEDs, pin 4, 4.5 A limit, brightness 100, 10 × 20 matrix (the order comes from `ledmap.json`). Presets 1–6 are the animations, 7 is the strip test, 10 is a playlist of animations 1–6 (default at start). First run preset 7 and check that the snake starts from the right foot as in the preview.
+**Ready package for the whole figure:** `../wled_postac/`. `python przygotuj.py <image.bin>` builds the `wled/` folder (`cfg.json`, `presets.json`, `ledmap.json`, 7 GIFs with the eyes fully off) and a LittleFS image. Settings: 148 LEDs, pin 4, 4.5 A limit, brightness 100, 10 × 20 matrix (the order comes from `ledmap.json`). Presets 1–6 are the animations, 7 is the strip test, 10 is a playlist of animations 1–6 (default at start). First run preset 7 and check that the snake starts from the right foot as in the preview.
 
 This assumes the lamp already has a 10 × 20 2D matrix configured and `ledmap.json` uploaded (Config → 2D Configuration, file via `http://<ip>/edit`).
 
