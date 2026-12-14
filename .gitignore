@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local secrets / config
+lampy.env
+*.env
+!*.env.example
+my_config.h
+wsec.json
+
+# Firmware builds and device dumps (may contain Wi-Fi config)
+*.bin
+firmware/build/
+.pio/
+kopia*/
+po_*/
+**/kopia_przed*/
+
+# Editor / OS / backups
+*.bak*
+*.przed_*
+.DS_Store
+Thumbs.db
+.vscode/

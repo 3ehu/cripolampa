@@ -1,0 +1,199 @@
+{
+ "A": {
+  "diody": 186,
+  "szerokosc_mm": 353,
+  "wysokosc_mm": 337,
+  "glebokosc_mm": 40.0,
+  "odcinki_tasmy": 22,
+  "przewody": 21,
+  "tasma_m": 3.1,
+  "prad_max_A": 11.2,
+  "segmenty": {
+   "A": {
+    "siatka": "20x19",
+    "kat": 0.0,
+    "diody": 186
+   }
+  },
+  "lancuch": {
+   "A": [
+    6,
+    6,
+    6,
+    4,
+    2,
+    9,
+    9,
+    5,
+    11,
+    13,
+    11,
+    12,
+    17,
+    17,
+    12,
+    17,
+    6,
+    8,
+    7,
+    2,
+    4,
+    2
+   ]
+  }
+ },
+ "B": {
+  "diody": 121,
+  "szerokosc_mm": 366,
+  "wysokosc_mm": 363,
+  "glebokosc_mm": 40.0,
+  "odcinki_tasmy": 30,
+  "przewody": 29,
+  "tasma_m": 2.02,
+  "prad_max_A": 7.3,
+  "segmenty": {
+   "Tulow": {
+    "siatka": "9x4",
+    "kat": 0.0,
+    "diody": 36
+   },
+   "Szyja": {
+    "siatka": "3x4",
+    "kat": 28,
+    "diody": 12
+   },
+   "Glowa": {
+    "siatka": "6x3",
+    "kat": 14,
+    "diody": 17
+   },
+   "Rog": {
+    "siatka": "1x3",
+    "kat": 32,
+    "diody": 3
+   },
+   "Ucho": {
+    "siatka": "1x1",
+    "kat": 14,
+    "diody": 1
+   },
+   "Noga tylna dalsza": {
+    "siatka": "2x5",
+    "kat": 24,
+    "diody": 10
+   },
+   "Noga tylna blizsza": {
+    "siatka": "2x5",
+    "kat": 6,
+    "diody": 10
+   },
+   "Noga przednia dalsza": {
+    "siatka": "2x5",
+    "kat": -6,
+    "diody": 10
+   },
+   "Noga przednia blizsza": {
+    "siatka": "2x5",
+    "kat": -28,
+    "diody": 10
+   },
+   "Ogon": {
+    "siatka": "2x6",
+    "kat": 38,
+    "diody": 12
+   }
+  },
+  "lancuch": {
+   "Ogon": [
+    6,
+    6
+   ],
+   "Noga tylna dalsza": [
+    5,
+    5
+   ],
+   "Noga tylna blizsza": [
+    5,
+    5
+   ],
+   "Tulow": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "Noga przednia dalsza": [
+    5,
+    5
+   ],
+   "Noga przednia blizsza": [
+    5,
+    5
+   ],
+   "Szyja": [
+    4,
+    4,
+    4
+   ],
+   "Glowa": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "Ucho": [
+    1
+   ],
+   "Rog": [
+    3
+   ]
+  }
+ },
+ "A80": {
+  "diody": 126,
+  "szerokosc_mm": 287,
+  "wysokosc_mm": 270,
+  "glebokosc_mm": 40.0,
+  "odcinki_tasmy": 19,
+  "przewody": 18,
+  "tasma_m": 2.1,
+  "prad_max_A": 7.6,
+  "segmenty": {
+   "A80": {
+    "siatka": "16x15",
+    "kat": 0.0,
+    "diody": 126
+   }
+  },
+  "lancuch": {
+   "A80": [
+    6,
+    6,
+    5,
+    1,
+    1,
+    5,
+    9,
+    9,
+    12,
+    11,
+    13,
+    12,
+    11,
+    7,
+    5,
+    2,
+    5,
+    4,
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,1929 @@
+{
+ "0": {},
+ "1": {
+  "n": "Spokojna lampka",
+  "on": true,
+  "bri": 110,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 55,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "start": 55,
+    "stop": 60,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 40,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      214,
+      90
+     ],
+     [
+      255,
+      170,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "stop": 61,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      40,
+      30,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 3,
+    "start": 61,
+    "stop": 62,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 4,
+    "start": 62,
+    "stop": 140,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 5,
+    "start": 140,
+    "stop": 154,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 6,
+    "start": 154,
+    "stop": 160,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 7,
+    "start": 160,
+    "stop": 166,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 8,
+    "start": 166,
+    "stop": 172,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 9,
+    "start": 172,
+    "stop": 178,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 10,
+    "start": 178,
+    "stop": 186,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   }
+  ]
+ },
+ "2": {
+  "n": "Plynaca tecza",
+  "on": true,
+  "bri": 140,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 55,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 60,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "start": 55,
+    "stop": 60,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      214,
+      90
+     ],
+     [
+      255,
+      170,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "stop": 61,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      40,
+      30,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 3,
+    "start": 61,
+    "stop": 62,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 4,
+    "start": 62,
+    "stop": 140,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 5,
+    "start": 140,
+    "stop": 154,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 6,
+    "start": 154,
+    "stop": 160,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 7,
+    "start": 160,
+    "stop": 166,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 8,
+    "start": 166,
+    "stop": 172,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 9,
+    "start": 172,
+    "stop": 178,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 10,
+    "start": 178,
+    "stop": 186,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   }
+  ]
+ },
+ "3": {
+  "n": "Magiczna iskra",
+  "on": true,
+  "bri": 150,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 55,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 40,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "start": 55,
+    "stop": 60,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 200,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      252,
+      225
+     ],
+     [
+      255,
+      170,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "stop": 61,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      40,
+      30,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 3,
+    "start": 61,
+    "stop": 62,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 4,
+    "start": 62,
+    "stop": 140,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 15,
+    "sx": 90,
+    "ix": 72,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      205,
+      110
+     ],
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 5,
+    "start": 140,
+    "stop": 154,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 15,
+    "sx": 90,
+    "ix": 72,
+    "pal": 0,
+    "col": [
+     [
+      235,
+      185,
+      120
+     ],
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 6,
+    "start": 154,
+    "stop": 160,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 7,
+    "start": 160,
+    "stop": 166,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 8,
+    "start": 166,
+    "stop": 172,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 9,
+    "start": 172,
+    "stop": 178,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 10,
+    "start": 178,
+    "stop": 186,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   }
+  ]
+ },
+ "4": {
+  "n": "Galop",
+  "on": true,
+  "bri": 150,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 55,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 170,
+    "ix": 160,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "start": 55,
+    "stop": 60,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      214,
+      90
+     ],
+     [
+      255,
+      170,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "stop": 61,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      40,
+      30,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 3,
+    "start": 61,
+    "stop": 62,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 4,
+    "start": 62,
+    "stop": 140,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 5,
+    "start": 140,
+    "stop": 154,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 6,
+    "start": 154,
+    "stop": 160,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 232,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      45,
+      40,
+      60
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 7,
+    "start": 160,
+    "stop": 166,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 232,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      45,
+      40,
+      60
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 8,
+    "start": 166,
+    "stop": 172,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 232,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      45,
+      40,
+      60
+     ],
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 9,
+    "start": 172,
+    "stop": 178,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 232,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      45,
+      40,
+      60
+     ],
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 10,
+    "start": 178,
+    "stop": 186,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   }
+  ]
+ },
+ "5": {
+  "n": "Teczowy jednorozec",
+  "on": true,
+  "bri": 120,
+  "transition": 7,
+  "ledmap": 1,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 186,
+    "n": "Calosc",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 90,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": true,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "stop": 0
+   },
+   {
+    "id": 2,
+    "stop": 0
+   },
+   {
+    "id": 3,
+    "stop": 0
+   },
+   {
+    "id": 4,
+    "stop": 0
+   },
+   {
+    "id": 5,
+    "stop": 0
+   },
+   {
+    "id": 6,
+    "stop": 0
+   },
+   {
+    "id": 7,
+    "stop": 0
+   },
+   {
+    "id": 8,
+    "stop": 0
+   },
+   {
+    "id": 9,
+    "stop": 0
+   },
+   {
+    "id": 10,
+    "stop": 0
+   }
+  ]
+ },
+ "6": {
+  "n": "Sen (lampka nocna)",
+  "on": true,
+  "bri": 50,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 55,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 11,
+    "col": [
+     [
+      221,
+      87,
+      131
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true
+   },
+   {
+    "id": 1,
+    "start": 55,
+    "stop": 60,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      221,
+      195,
+      131
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "stop": 61,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 3,
+    "start": 61,
+    "stop": 62,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      221,
+      140,
+      198
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 4,
+    "start": 62,
+    "stop": 140,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      221,
+      219,
+      251
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 5,
+    "start": 140,
+    "stop": 154,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      190,
+      182,
+      243
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 6,
+    "start": 154,
+    "stop": 160,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      221,
+      219,
+      251
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 7,
+    "start": 160,
+    "stop": 166,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      162,
+      152,
+      230
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 8,
+    "start": 166,
+    "stop": 172,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      162,
+      152,
+      230
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 9,
+    "start": 172,
+    "stop": 178,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      221,
+      219,
+      251
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   },
+   {
+    "id": 10,
+    "start": 178,
+    "stop": 186,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 2,
+    "sx": 0,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      157,
+      140,
+      228
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false
+   }
+  ],
+  "nl": {
+   "on": true,
+   "dur": 30,
+   "mode": 1,
+   "tbri": 0
+  }
+ },
+ "10": {
+  "n": "Pokaz (cykl)",
+  "playlist": {
+   "ps": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "dur": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "transition": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "repeat": 0,
+   "end": 1
+  },
+  "on": true
+ }
+}

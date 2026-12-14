@@ -1,0 +1,2418 @@
+{
+ "0": {},
+ "2": {
+  "n": "Teczowa dyskoteka",
+  "on": true,
+  "bri": 102,
+  "transition": 0,
+  "ledmap": 3,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 126,
+    "n": "Calosc",
+    "on": true,
+    "bri": 255,
+    "fx": 9,
+    "sx": 200,
+    "ix": 160,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": true,
+    "mi": false,
+    "sel": true,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "stop": 0
+   },
+   {
+    "id": 2,
+    "stop": 0
+   },
+   {
+    "id": 3,
+    "stop": 0
+   },
+   {
+    "id": 4,
+    "stop": 0
+   },
+   {
+    "id": 5,
+    "stop": 0
+   },
+   {
+    "id": 6,
+    "stop": 0
+   },
+   {
+    "id": 7,
+    "stop": 0
+   },
+   {
+    "id": 8,
+    "stop": 0
+   },
+   {
+    "id": 9,
+    "stop": 0
+   },
+   {
+    "id": 10,
+    "stop": 0
+   },
+   {
+    "id": 11,
+    "stop": 0
+   },
+   {
+    "id": 12,
+    "stop": 0
+   },
+   {
+    "id": 13,
+    "stop": 0
+   },
+   {
+    "id": 14,
+    "stop": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "3": {
+  "n": "Prosty jednorozec",
+  "on": true,
+  "bri": 102,
+  "transition": 7,
+  "ledmap": 2,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 7,
+    "n": "grzywa/ogon: czerwien",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "start": 7,
+    "stop": 17,
+    "n": "grzywa/ogon: pomarancz",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      150,
+      50
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 2,
+    "start": 17,
+    "stop": 27,
+    "n": "grzywa/ogon: zolty",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      225,
+      60
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 3,
+    "start": 27,
+    "stop": 36,
+    "n": "grzywa/ogon: zielen",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      90,
+      220,
+      120
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 4,
+    "start": 36,
+    "stop": 42,
+    "n": "grzywa/ogon: niebieski",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      70,
+      160,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 5,
+    "start": 42,
+    "stop": 45,
+    "n": "grzywa/ogon: fiolet",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      90,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 6,
+    "start": 45,
+    "stop": 47,
+    "n": "zloty (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      214,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 7,
+    "start": 47,
+    "stop": 49,
+    "n": "pomaranczowe zloto (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      170,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 8,
+    "start": 49,
+    "stop": 106,
+    "n": "biel (cialo)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 9,
+    "start": 106,
+    "stop": 116,
+    "n": "lawenda (cien)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 10,
+    "start": 116,
+    "stop": 118,
+    "n": "lawenda ciemna (dalsze nogi)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 11,
+    "start": 118,
+    "stop": 122,
+    "n": "fiolet (kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 12,
+    "start": 122,
+    "stop": 124,
+    "n": "ciemny fiolet (dalsze kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      120,
+      95,
+      185
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 13,
+    "start": 124,
+    "stop": 125,
+    "n": "roz (chrapy)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 14,
+    "start": 125,
+    "stop": 126,
+    "n": "oko: granat, b. ciemno",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      70,
+      0,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "4": {
+  "n": "Taniec do muzyki",
+  "on": true,
+  "bri": 102,
+  "transition": 7,
+  "ledmap": 0,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 45,
+    "n": "Grzywa i ogon",
+    "on": true,
+    "bri": 255,
+    "fx": 132,
+    "sx": 110,
+    "ix": 170,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      70,
+      90
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "start": 45,
+    "stop": 49,
+    "n": "Rog",
+    "on": true,
+    "bri": 255,
+    "fx": 156,
+    "sx": 140,
+    "ix": 200,
+    "pal": 4,
+    "col": [
+     [
+      255,
+      214,
+      90
+     ],
+     [
+      255,
+      120,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 2,
+    "start": 49,
+    "stop": 50,
+    "n": "Oko",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "col": [
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      70,
+      0,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 3,
+    "start": 50,
+    "stop": 51,
+    "n": "Chrapy",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      140,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 4,
+    "start": 51,
+    "stop": 104,
+    "n": "Cialo",
+    "on": true,
+    "bri": 255,
+    "fx": 144,
+    "sx": 200,
+    "ix": 160,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      205,
+      110
+     ],
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 5,
+    "start": 104,
+    "stop": 114,
+    "n": "Cien",
+    "on": true,
+    "bri": 255,
+    "fx": 144,
+    "sx": 200,
+    "ix": 160,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      205,
+      110
+     ],
+     [
+      214,
+      196,
+      240
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 6,
+    "start": 114,
+    "stop": 116,
+    "n": "Noga tylna",
+    "on": true,
+    "bri": 255,
+    "fx": 134,
+    "sx": 150,
+    "ix": 255,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 7,
+    "start": 116,
+    "stop": 117,
+    "n": "Noga przednia dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 134,
+    "sx": 150,
+    "ix": 255,
+    "pal": 11,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 8,
+    "start": 117,
+    "stop": 118,
+    "n": "Noga tylna dalsza",
+    "on": true,
+    "bri": 255,
+    "fx": 134,
+    "sx": 150,
+    "ix": 255,
+    "pal": 11,
+    "col": [
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      176,
+      156,
+      222
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 9,
+    "start": 118,
+    "stop": 120,
+    "n": "Noga przednia",
+    "on": true,
+    "bri": 255,
+    "fx": 134,
+    "sx": 150,
+    "ix": 255,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      255,
+      246,
+      250
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 10,
+    "start": 120,
+    "stop": 126,
+    "n": "Kopyta",
+    "on": true,
+    "bri": 255,
+    "fx": 134,
+    "sx": 150,
+    "ix": 200,
+    "pal": 11,
+    "col": [
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      170,
+      140,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 11,
+    "stop": 0
+   },
+   {
+    "id": 12,
+    "stop": 0
+   },
+   {
+    "id": 13,
+    "stop": 0
+   },
+   {
+    "id": 14,
+    "stop": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "5": {
+  "n": "Blends w rytm",
+  "on": true,
+  "bri": 102,
+  "transition": 7,
+  "ledmap": 3,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 126,
+    "n": "Calosc",
+    "on": true,
+    "bri": 255,
+    "fx": 220,
+    "sx": 128,
+    "ix": 128,
+    "c1": 96,
+    "c3": 28,
+    "pal": 11,
+    "col": [
+     [
+      255,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "stop": 0
+   },
+   {
+    "id": 2,
+    "stop": 0
+   },
+   {
+    "id": 3,
+    "stop": 0
+   },
+   {
+    "id": 4,
+    "stop": 0
+   },
+   {
+    "id": 5,
+    "stop": 0
+   },
+   {
+    "id": 6,
+    "stop": 0
+   },
+   {
+    "id": 7,
+    "stop": 0
+   },
+   {
+    "id": 8,
+    "stop": 0
+   },
+   {
+    "id": 9,
+    "stop": 0
+   },
+   {
+    "id": 10,
+    "stop": 0
+   },
+   {
+    "id": 11,
+    "stop": 0
+   },
+   {
+    "id": 12,
+    "stop": 0
+   },
+   {
+    "id": 13,
+    "stop": 0
+   },
+   {
+    "id": 14,
+    "stop": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "6": {
+  "n": "Rozowy jednorozec",
+  "on": true,
+  "bri": 102,
+  "transition": 7,
+  "ledmap": 2,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 7,
+    "n": "grzywa/ogon: czerwien",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 0,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": true,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "start": 7,
+    "stop": 17,
+    "n": "grzywa/ogon: pomarancz",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 42,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 2,
+    "start": 17,
+    "stop": 27,
+    "n": "grzywa/ogon: zolty",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 84,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 3,
+    "start": 27,
+    "stop": 36,
+    "n": "grzywa/ogon: zielen",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 126,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 4,
+    "start": 36,
+    "stop": 42,
+    "n": "grzywa/ogon: niebieski",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 168,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 5,
+    "start": 42,
+    "stop": 45,
+    "n": "grzywa/ogon: fiolet",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 210,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      165,
+      40,
+      255
+     ],
+     [
+      255,
+      70,
+      190
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 6,
+    "start": 45,
+    "stop": 47,
+    "n": "zloty (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 0,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      190,
+      80,
+      255
+     ],
+     [
+      130,
+      30,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 7,
+    "start": 47,
+    "stop": 49,
+    "n": "pomaranczowe zloto (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 190,
+    "ix": 64,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      190,
+      80,
+      255
+     ],
+     [
+      130,
+      30,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 8,
+    "start": 49,
+    "stop": 106,
+    "n": "biel (cialo)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      255,
+      105,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 9,
+    "start": 106,
+    "stop": 116,
+    "n": "lawenda (cien)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      215,
+      95,
+      225
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 10,
+    "start": 116,
+    "stop": 118,
+    "n": "lawenda ciemna (dalsze nogi)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      190,
+      80,
+      220
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 11,
+    "start": 118,
+    "stop": 122,
+    "n": "fiolet (kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      150,
+      40,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 12,
+    "start": 122,
+    "stop": 124,
+    "n": "ciemny fiolet (dalsze kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      115,
+      30,
+      215
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 13,
+    "start": 124,
+    "stop": 125,
+    "n": "roz (chrapy)",
+    "on": true,
+    "bri": 255,
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      255,
+      45,
+      120
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 14,
+    "start": 125,
+    "stop": 126,
+    "n": "oko: granat, b. ciemno",
+    "on": true,
+    "bri": 255,
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "col": [
+     [
+      255,
+      105,
+      180
+     ],
+     [
+      50,
+      0,
+      200
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "bm": 0
+   },
+   {
+    "id": 15,
+    "start": 0,
+    "stop": 126,
+    "n": "Magiczna iskra",
+    "on": true,
+    "bri": 255,
+    "fx": 221,
+    "sx": 180,
+    "ix": 128,
+    "pal": 0,
+    "col": [
+     [
+      255,
+      225,
+      90
+     ],
+     [
+      255,
+      255,
+      255
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 10
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "7": {
+  "n": "Cala rozowa",
+  "on": true,
+  "bri": 102,
+  "transition": 7,
+  "ledmap": 2,
+  "mainseg": 0,
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 125,
+    "n": "Cialo",
+    "fx": 0,
+    "sx": 128,
+    "ix": 128,
+    "col": [
+     [
+      255,
+      105,
+      180
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "sel": true,
+    "on": true,
+    "bri": 255,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "start": 125,
+    "stop": 126,
+    "n": "Oko",
+    "fx": 1,
+    "sx": 30,
+    "ix": 12,
+    "col": [
+     [
+      255,
+      105,
+      180
+     ],
+     [
+      150,
+      0,
+      60
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "sel": false,
+    "on": true,
+    "bri": 255,
+    "pal": 0,
+    "rev": false,
+    "mi": false,
+    "bm": 0
+   },
+   {
+    "id": 2,
+    "stop": 0
+   },
+   {
+    "id": 3,
+    "stop": 0
+   },
+   {
+    "id": 4,
+    "stop": 0
+   },
+   {
+    "id": 5,
+    "stop": 0
+   },
+   {
+    "id": 6,
+    "stop": 0
+   },
+   {
+    "id": 7,
+    "stop": 0
+   },
+   {
+    "id": 8,
+    "stop": 0
+   },
+   {
+    "id": 9,
+    "stop": 0
+   },
+   {
+    "id": 10,
+    "stop": 0
+   },
+   {
+    "id": 11,
+    "stop": 0
+   },
+   {
+    "id": 12,
+    "stop": 0
+   },
+   {
+    "id": 13,
+    "stop": 0
+   },
+   {
+    "id": 14,
+    "stop": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "20": {
+  "n": "Zasypianie nocne 15 min",
+  "on": true,
+  "bri": 32,
+  "transition": 7,
+  "ledmap": 2,
+  "mainseg": 0,
+  "nl": {
+   "on": true,
+   "dur": 15,
+   "mode": 0,
+   "tbri": 0
+  },
+  "seg": [
+   {
+    "id": 0,
+    "start": 0,
+    "stop": 7,
+    "n": "grzywa/ogon: czerwien",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": true,
+    "bm": 0
+   },
+   {
+    "id": 1,
+    "start": 7,
+    "stop": 17,
+    "n": "grzywa/ogon: pomarancz",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 2,
+    "start": 17,
+    "stop": 27,
+    "n": "grzywa/ogon: zolty",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 3,
+    "start": 27,
+    "stop": 36,
+    "n": "grzywa/ogon: zielen",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 4,
+    "start": 36,
+    "stop": 42,
+    "n": "grzywa/ogon: niebieski",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 5,
+    "start": 42,
+    "stop": 45,
+    "n": "grzywa/ogon: fiolet",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      120,
+      120
+     ],
+     [
+      0,
+      84,
+      84
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 6,
+    "start": 45,
+    "stop": 47,
+    "n": "zloty (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      230,
+      40,
+      130
+     ],
+     [
+      161,
+      28,
+      91
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 7,
+    "start": 47,
+    "stop": 49,
+    "n": "pomaranczowe zloto (rog)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      230,
+      40,
+      130
+     ],
+     [
+      161,
+      28,
+      91
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 8,
+    "start": 49,
+    "stop": 106,
+    "n": "biel (cialo)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 9,
+    "start": 106,
+    "stop": 116,
+    "n": "lawenda (cien)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 10,
+    "start": 116,
+    "stop": 118,
+    "n": "lawenda ciemna (dalsze nogi)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 11,
+    "start": 118,
+    "stop": 122,
+    "n": "fiolet (kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 12,
+    "start": 122,
+    "stop": 124,
+    "n": "ciemny fiolet (dalsze kopyta)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 13,
+    "start": 124,
+    "stop": 125,
+    "n": "roz (chrapy)",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      210,
+      150,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 14,
+    "start": 125,
+    "stop": 126,
+    "n": "oko: granat, b. ciemno",
+    "on": true,
+    "bri": 255,
+    "fx": 171,
+    "sx": 159,
+    "ix": 0,
+    "pal": 0,
+    "col": [
+     [
+      0,
+      200,
+      0
+     ],
+     [
+      147,
+      105,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "rev": false,
+    "mi": false,
+    "sel": false,
+    "bm": 0
+   },
+   {
+    "id": 15,
+    "stop": 0
+   },
+   {
+    "id": 16,
+    "stop": 0
+   },
+   {
+    "id": 17,
+    "stop": 0
+   },
+   {
+    "id": 18,
+    "stop": 0
+   },
+   {
+    "id": 19,
+    "stop": 0
+   }
+  ]
+ },
+ "16": {
+  "n": "Przycisk: nastepny",
+  "ps": "2~7~"
+ },
+ "17": {
+  "n": "Przycisk: wl/wyl",
+  "on": "t"
+ }
+}

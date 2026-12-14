@@ -1,0 +1,21 @@
+Cripolampa is multi-licensed by file type. Full texts are in LICENSES/.
+
+1. 3D models, renders, images, animations, documentation and the bill of materials
+   (*.stl, *.step, *.png, *.gif, *.mp4, *.md, *.xlsx)
+   Copyright (c) 2026 Michał (Cripolampa)
+   Creative Commons Attribution 4.0 International (CC BY 4.0),
+   see LICENSES/CC-BY-4.0.txt
+
+2. Python scripts and JSON configuration files (*.py, *.json, *.ini, *.example*)
+   Copyright (c) 2026 Michał (Cripolampa)
+   MIT License, see LICENSES/MIT.txt
+
+3. WLED usermod in firmware/usermods/ (compiled into WLED)
+   European Union Public Licence v1.2 (EUPL-1.2), the same licence as WLED,
+   see LICENSES/EUPL-1.2.txt
+
+Trademarks: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH
+MOJANG OR MICROSOFT. Minecraft and related names and characters are trademarks of
+Mojang Synergies AB / Microsoft. These licenses cover only the author's own work and
+grant no rights to third-party trademarks or characters, including the
+creeper figure, which remains Mojang/Microsoft property.

@@ -1,0 +1,9 @@
+# CAD models and renders
+cadquery>=2.4
+shapely>=2.0
+vtk
+numpy
+# Animations / WLED GIFs
+pillow
+# Building a LittleFS image for WLED (postac/wled_postac/przygotuj.py)
+littlefs-python

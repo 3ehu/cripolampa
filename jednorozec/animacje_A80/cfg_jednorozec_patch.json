@@ -1,0 +1,129 @@
+{
+ "id": {
+  "mdns": "jednorozec",
+  "name": "Jednorozec",
+  "inv": "Light",
+  "sui": false
+ },
+ "hw": {
+  "led": {
+   "total": 126,
+   "maxpwr": 1500,
+   "cct": false,
+   "cr": false,
+   "ic": false,
+   "cb": 0,
+   "fps": 42,
+   "rgbwm": 255,
+   "ins": [
+    {
+     "start": 0,
+     "len": 126,
+     "pin": [
+      4
+     ],
+     "order": 0,
+     "rev": false,
+     "skip": 0,
+     "type": 22,
+     "ref": false,
+     "rgbwm": 0,
+     "freq": 0,
+     "maxpwr": 1500,
+     "ledma": 55,
+     "drv": 0,
+     "text": ""
+    }
+   ]
+  },
+  "btn": {
+   "max": 32,
+   "pull": false,
+   "ins": [
+    {
+     "type": 3,
+     "pin": [
+      12
+     ],
+     "macros": [
+      16,
+      0,
+      17
+     ]
+    }
+   ],
+   "tt": 32,
+   "mqtt": false
+  }
+ },
+ "def": {
+  "ps": 3,
+  "on": true,
+  "bri": 120
+ },
+ "if": {
+  "ntp": {
+   "en": true,
+   "host": "0.wled.pool.ntp.org",
+   "tz": 2,
+   "offset": 0,
+   "ampm": false,
+   "ln": 0,
+   "lt": 0
+  }
+ },
+ "um": {
+  "AudioReactive": {
+   "enabled": true,
+   "add-palettes": false,
+   "digitalmic": {
+    "type": 1,
+    "pin": [
+     8,
+     9,
+     10,
+     -1
+    ]
+   },
+   "config": {
+    "squelch": 45,
+    "gain": 40,
+    "AGC": 0
+   },
+   "frequency": {
+    "scale": 3
+   },
+   "dynamics": {
+    "limiter": true,
+    "rise": 80,
+    "fall": 1400
+   },
+   "sync": {
+    "port": 11988,
+    "mode": 0
+   }
+  },
+  "CreeperWybuch": {
+   "enabled": true,
+   "threshold": 255,
+   "hold_ms": 65000,
+   "preset": 0,
+   "duration_ms": 9000,
+   "cooldown_s": 20,
+   "skip": "1,2,3,4,5,6,7,20",
+   "night_enabled": true,
+   "night_start": "20:30",
+   "night_end": "07:00",
+   "night_preset": 20,
+   "night_threshold": 180,
+   "night_hold_ms": 120,
+   "buzzer_enabled": true,
+   "buzzer_pin": 13,
+   "buzzer_active": false,
+   "buzzer_volume": 55,
+   "hiss_preset": 0,
+   "buzzer_quiet": "1,2,3,4,5,6,7,16,17,20",
+   "timeout_min": 60
+  }
+ }
+}

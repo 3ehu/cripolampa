@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Grzywa i ogon",
+  "start": 0,
+  "stop": 55
+ },
+ {
+  "name": "Rog",
+  "start": 55,
+  "stop": 60
+ },
+ {
+  "name": "Oko",
+  "start": 60,
+  "stop": 61
+ },
+ {
+  "name": "Chrapy",
+  "start": 61,
+  "stop": 62
+ },
+ {
+  "name": "Cialo",
+  "start": 62,
+  "stop": 140
+ },
+ {
+  "name": "Cien",
+  "start": 140,
+  "stop": 154
+ },
+ {
+  "name": "Noga tylna",
+  "start": 154,
+  "stop": 160
+ },
+ {
+  "name": "Noga przednia dalsza",
+  "start": 160,
+  "stop": 166
+ },
+ {
+  "name": "Noga tylna dalsza",
+  "start": 166,
+  "stop": 172
+ },
+ {
+  "name": "Noga przednia",
+  "start": 172,
+  "stop": 178
+ },
+ {
+  "name": "Kopyta",
+  "start": 178,
+  "stop": 186
+ }
+]

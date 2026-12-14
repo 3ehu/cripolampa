@@ -1,0 +1,11 @@
+*.stl  binary
+*.step binary linguist-generated
+*.3mf  binary
+*.png  binary
+*.gif  binary
+*.mp4  binary
+*.xlsx binary
+*.py   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.cpp  text eol=lf
