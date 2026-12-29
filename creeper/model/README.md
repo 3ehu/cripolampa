@@ -7,7 +7,7 @@ The lamp does not fit on a 256 mm bed in one piece, so every part is split into 
 ## Files
 
 - `creeper_assembly.step`: full coloured assembly, for Fusion 360.
-- `glowa_*` and `tulow_*` (.step and .stl): individual parts. STLs are oriented for printing (front face down, frame flange down, back cover wall side down).
+- `glowa_*` and `tulow_*` (.step and .stl): individual parts. STLs are oriented for printing (front face down, frame flange down, back cover wall side down), except the LED plates: rotate them 180° in the slicer so the strip channels face up.
 - `ledmap.json`: LED map for WLED (10 × 20 matrix, -1 = no pixel). Looking at the front: first the feet and body starting from the bottom-right LED, vertical serpentine to the left, then the head from its bottom-right LED. Diagram: `../animations/strip_order.png`.
 - `_parts.json`: part dimensions and volumes, positions of pins and bosses.
 - `../creeper_model.py`: parametric CadQuery model. `../render_assembly.py`: assembly visualisation.
@@ -35,7 +35,7 @@ Everything fits a Bambu 256 mm bed, 0.4 nozzle, 0.2 layer. Front: slow first lay
 - Flash WLED before assembly. Later updates go over Wi-Fi (OTA), because USB-C is not accessible from outside.
 - **Power**: 6.4 mm hole in the bottom between the feet, cable with an inline 5.5/2.1 DC socket, strain-relieved with a cable tie on two posts in the cover. 5 V 6 A supply, WLED current limit about 4.5 A.
 - **TTP223 (optional)** instead of the ⌀7 mm push button of the earlier version (the button nut does not fit in the 7 mm behind the LED plate): 16 × 11.5 × 3.6 mm pocket from the inside in the right wall of the body (row 12, looking at the front). 1.4 mm of PETG remains, and touch works through it. An embossed ring on the outside shows where to touch. Glue the module pad-side to the wall before inserting the grid.
-- **INMP441 (optional, I2S microphone for WLED audio effects)**: 14.5 × 14.5 × 3.6 mm pocket from the inside in the left wall of the body (mirroring the TTP223, row 12), ⌀1.5 mm sound hole to the side with a ⌀3 × 0.6 mm counterbore from outside. 1.4 mm of wall remains. Glue the module with the PCB hole against the wall (MEMS facing inward), with a ~0.8 mm foam ring around the hole as a seal, before inserting the grid. Solder wires directly, no pin headers. Wiring to the ESP32-S3: VDD → 3V3, GND → GND, L/R → GND, SCK → GPIO11, WS → GPIO10, SD → GPIO9 (about 9 cm, over the 74AHCT125 board). In WLED: AudioReactive, "Generic I2S", pins 9/10/11.
+- **INMP441 (optional, I2S microphone for WLED audio effects)**: 14.5 × 14.5 × 3.6 mm pocket from the inside in the left wall of the body (mirroring the TTP223, row 12), ⌀1.5 mm sound hole to the side with a ⌀3 × 0.6 mm counterbore from outside. 1.4 mm of wall remains. Glue the module with the PCB hole against the wall (MEMS facing inward), with a ~0.8 mm foam ring around the hole as a seal, before inserting the grid. Solder wires directly, no pin headers. Wiring to the ESP32-S3: VDD → 3V3, GND → GND, L/R → GND, SD → GPIO8, WS → GPIO9, SCK → GPIO10 (about 9 cm, over the 74AHCT125 board). In WLED: AudioReactive, "Generic I2S", pins 8/9/10 (SD/WS/SCK).
 - **TTP223 → ESP**: VCC → 3V3, GND → GND, I/O → GPIO12; in WLED button 0 on GPIO12, type "Pushbutton inverted". The BTE-487 module (14.7 × 11 mm) is glued smooth side to the wall, A/B jumpers unchanged.
 
 ## Assembly
