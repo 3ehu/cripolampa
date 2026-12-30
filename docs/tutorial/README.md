@@ -142,9 +142,9 @@ The same firmware works in both lamps. For later changes, build it with `pio run
 2. On your phone, join the **WLED-AP** network, password `wled1234`.
 3. Open <http://4.3.2.1>, then **Config → WiFi Setup**.
 4. Pick your **2.4 GHz** home network (the ESP32-S3 does not support 5 GHz) and enter its password.
-5. In the mDNS field enter `creeper` or `unicorn`. Change the WLED-AP password too, because the default one is the same everywhere.
+5. In the mDNS field enter `creeper` or `jednorozec` (Polish for unicorn, the name the upload script also sets). Change the WLED-AP password too, because the default one is the same everywhere.
 6. Click **Save & Connect** and switch your phone back to the home network.
-7. Open <http://creeper.local> or <http://unicorn.local>.
+7. Open <http://creeper.local> or <http://jednorozec.local>.
 
 If the `.local` address does not work, find the lamp in the WLED app or in your router's device list and use its IP address. If the password was wrong, the WLED-AP network appears again and you can correct it.
 
@@ -176,7 +176,7 @@ If you have the sensors, set them up by hand:
 ### Unicorn
 
 ```bash
-python unicorn/animations_A80/upload.py unicorn.local
+python unicorn/animations_A80/upload.py jednorozec.local
 ```
 
 The script first saves a copy of the current settings in `backup_before_upload/`. Then it uploads the LED maps, presets, touch and microphone settings, and sets a 1.5 A current limit. For a brighter lamp, raise the limit in Config → LED & Hardware, to at most 4.5 A with a 6 A power supply.
