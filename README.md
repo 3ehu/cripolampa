@@ -15,7 +15,7 @@
 |---|---|
 | ![creeper](creeper/model/assembly_exploded.png) | ![unicorn](unicorn/render_A80_front.png) |
 
-**Build tutorial (in Polish, with diagrams):** [`docs/tutorial/README.pl.md`](docs/tutorial/README.pl.md)
+**Build tutorial with diagrams:** [English](docs/tutorial/README.md) · [Polski](docs/tutorial/README.pl.md)
 
 ## What's inside
 
@@ -31,7 +31,7 @@
 | `unicorn/animations_A80/` | WLED presets, segments, ledmaps, scripts to upload config/presets. |
 | `unicorn/out_A80/` | Pixel grid, strip layout and day/night renders of the A80 silhouette (from `unicorn.py`). |
 | `firmware/` | WLED usermod `creeper_explosion` (explosion on loud sound, night mode, buzzer, effects). |
-| `docs/tutorial/` | Step-by-step build tutorial in Polish: files, two-colour printing, inserts, LED soldering, firmware, Wi-Fi, assembly. |
+| `docs/tutorial/` | Step-by-step build tutorial in English and Polish: files, two-colour printing, inserts, LED soldering, firmware, Wi-Fi, assembly. |
 | `electronics_extras/`, `led_plate_previews/` | Microphone/touch sensor placement, LED plate previews. |
 | `bom/` | Bill of materials with approximate prices in PLN. |
 

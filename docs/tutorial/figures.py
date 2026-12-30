@@ -1,9 +1,10 @@
 """Draws the tutorial figures (docs/tutorial/img/*.png) from the model data.
 
 LED order comes from the ledmap.json files, insert positions from _parts.json, colours from the
-animation generators, so the figures follow the models. Labels are in Polish, like the tutorial.
+animation generators, so the figures follow the models. Labels are written in Polish here; --en
+takes the English ones from figures_en.py and saves to docs/tutorial/img/en/.
 
-Run: python docs/tutorial/figures.py        (needs pillow, numpy, shapely and Chrome/Chromium)
+Run: python docs/tutorial/figures.py [--en] [hero two_colour ...]   (needs pillow, numpy, shapely and Chrome/Chromium)
 Set CHROME=/path/to/chrome if it is not found automatically.
 """
 import json
@@ -17,9 +18,12 @@ from pathlib import Path
 from shapely.geometry import box
 from shapely.ops import unary_union
 
+from figures_en import FILES, translate
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-IMG = HERE / "img"
+ENGLISH = "--en" in sys.argv
+IMG = HERE / "img" / "en" if ENGLISH else HERE / "img"
 P = 1000 / 60                        # pixel pitch, mm
 INK, MUTED, LINE, PAPER = "#1c2126", "#5b6670", "#c9d0d6", "#ffffff"
 RED, BLACK, DATA, BLUE = "#d62f2f", "#22262a", "#15803d", "#1d5fd1"
@@ -79,7 +83,7 @@ def esc(s):
 
 
 def T(x, y, s, size=22, fill=INK, w=400, a="start", extra=""):
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" font-weight="{w}" text-anchor="{a}" {extra}>{esc(s)}</text>'
+    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" font-weight="{w}" text-anchor="{a}" {extra}>{esc(translate(str(s)) if ENGLISH else s)}</text>'
 
 
 def TL(x, y, lines, size=22, lh=1.35, **k):
@@ -119,6 +123,8 @@ ARROWS = "".join(f'<marker id="a{n}" viewBox="0 0 10 10" refX="8" refY="5" marke
 
 
 def save(name, w, h, body, bg=PAPER):
+    photo = name == "01_lampki.png"
+    name = FILES[name] if ENGLISH else name
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'font-family="Inter, DejaVu Sans, Arial, sans-serif"><defs>{ARROWS}'
            f'<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>'
@@ -135,7 +141,7 @@ def save(name, w, h, body, bg=PAPER):
                         "--force-device-scale-factor=1.5", page.as_uri()], check=True, capture_output=True)
     from PIL import Image
     Image.open(IMG / name).convert("RGB").quantize(256, dither=Image.Dither.NONE).save(IMG / name, optimize=True) \
-        if name != "01_lampki.png" else Image.open(IMG / name).convert("RGB").save(IMG / name, optimize=True)
+        if not photo else Image.open(IMG / name).convert("RGB").save(IMG / name, optimize=True)
     print(name)
 
 
@@ -495,8 +501,8 @@ def wiring():
 
 
 if __name__ == "__main__":
-    IMG.mkdir(exist_ok=True)
-    todo = sys.argv[1:]
+    IMG.mkdir(parents=True, exist_ok=True)
+    todo = [a for a in sys.argv[1:] if a != "--en"]
     for fn in (hero, two_colour, inserts, led_creeper, led_unicorn, solder, wiring):
         if not todo or fn.__name__ in todo:
             fn()

@@ -1,5 +1,7 @@
 # Tutorial: jak zbudować lampki Cripolampa
 
+[English version](README.md)
+
 ![Obie lampki w trzech klatkach animacji](img/01_lampki.png)
 
 Ten tutorial prowadzi od plików STL do lampki wiszącej na ścianie. Obie lampki buduje się tak samo. Różnią się kształtem, liczbą diod i ich kolejnością.
